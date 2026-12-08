@@ -3,41 +3,42 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Khushi Ji — Turning 20 | 15 February 2027</title>
+    <title>Khushi Ji — XX | 15 February 2027</title>
 
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS (v3 Play CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Playfair Display & DM Sans -->
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                     },
                     colors: {
-                        cream: '#FDF8F4',
-                        creamDeep: '#F5ECE4',
-                        blush: '#F4C7D0',
-                        roseSoft: '#E598AA',
-                        roseDeep: '#B55D76',
-                        burgundy: '#6E2B42',
-                        espresso: '#2E1E24',
+                        parchment: '#FBF6EF',
+                        parchmentDeep: '#F2E7DB',
+                        espresso: '#241419',
+                        atelier: '#1B0E13',
+                        burgundy: '#68243A',
+                        roseDeep: '#B14E69',
+                        roseSoft: '#E295A9',
+                        blush: '#F4CBD5',
                         muted: '#6E565E',
-                        gold: '#C59B5F',
-                        goldLight: '#E7CFA3',
-                        sage: '#6E8574',
+                        gold: '#C49A5B',
+                        goldLight: '#E8CFA2',
+                        sage: '#637C6A',
                     },
                     boxShadow: {
-                        soft: '0 14px 40px -12px rgba(46, 30, 36, 0.08)',
-                        card: '0 20px 50px -16px rgba(110, 43, 66, 0.11)',
-                        glow: '0 0 36px rgba(229, 152, 170, 0.35)',
+                        soft: '0 16px 44px -14px rgba(36, 20, 25, 0.10)',
+                        card: '0 26px 64px -18px rgba(36, 20, 25, 0.18)',
+                        glow: '0 0 42px rgba(232, 207, 162, 0.28)',
                     }
                 }
             }
@@ -46,27 +47,31 @@
 
     <style>
         :root {
-            --paper-base: #FCF7F2;
-            --paper-edge: #EFE2D6;
-            --ink-main: #2E1E24;
-            --ink-soft: #6E565E;
-            --accent-rose: #B55D76;
-            --accent-gold: #C59B5F;
+            --bg-parchment: #FBF6EF;
+            --ink-espresso: #241419;
+            --accent-rose: #B14E69;
+            --accent-gold: #C49A5B;
         }
 
         body {
-            background-color: #FDF8F4;
-            color: #2E1E24;
+            background-color: #FBF6EF;
+            color: #241419;
             overflow-x: hidden;
         }
 
-        /* Subtle warm ambient radial washes */
-        .ambient-bg {
+        /* Subtle organic cotton-paper texture across light sections */
+        .paper-grain {
+            background-color: #FBF6EF;
             background-image:
-                radial-gradient(circle at 12% 10%, rgba(244, 199, 208, 0.34) 0%, transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(231, 207, 163, 0.26) 0%, transparent 45%),
-                radial-gradient(circle at 50% 82%, rgba(229, 152, 170, 0.18) 0%, transparent 52%);
+                radial-gradient(circle at 14% 12%, rgba(244, 203, 213, 0.36) 0%, transparent 40%),
+                radial-gradient(circle at 86% 18%, rgba(232, 207, 162, 0.28) 0%, transparent 44%),
+                radial-gradient(rgba(104, 36, 58, 0.03) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
         }
+
+        /* Hide scrollbars on horizontal nav strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* Floating rose petals in hero */
         @keyframes petalFall {
@@ -75,13 +80,13 @@
                 opacity: 0;
             }
             15% {
-                opacity: 0.75;
+                opacity: 0.72;
             }
             85% {
-                opacity: 0.7;
+                opacity: 0.65;
             }
             100% {
-                transform: translate3d(48px, 105vh, 0) rotate(290deg) scale(1.05);
+                transform: translate3d(52px, 105vh, 0) rotate(290deg) scale(1.05);
                 opacity: 0;
             }
         }
@@ -97,14 +102,14 @@
         /* Candle flame & smoke animations */
         @keyframes flameFlicker {
             0%, 100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
-            25% { transform: scaleX(0.98) scaleY(1.02) rotate(0.6deg); }
-            50% { transform: scaleX(1.015) scaleY(0.985) rotate(-0.5deg); }
-            75% { transform: scaleX(0.99) scaleY(1.015) rotate(0.4deg); }
+            25% { transform: scaleX(0.97) scaleY(1.03) rotate(0.7deg); }
+            50% { transform: scaleX(1.02) scaleY(0.98) rotate(-0.6deg); }
+            75% { transform: scaleX(0.99) scaleY(1.02) rotate(0.4deg); }
         }
 
         @keyframes flameHalo {
-            0%, 100% { transform: scale(1); opacity: 0.42; }
-            50% { transform: scale(1.09); opacity: 0.62; }
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.12); opacity: 0.7; }
         }
 
         @keyframes smokeRise {
@@ -113,7 +118,7 @@
                 opacity: 0;
             }
             20% {
-                opacity: 0.6;
+                opacity: 0.68;
             }
             100% {
                 transform: translateY(-56px) translateX(10px) scale(1.45);
@@ -137,15 +142,8 @@
         }
 
         @keyframes notchReveal {
-            0% {
-                opacity: 0;
-            }
-            35% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 1;
-            }
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
 
         @keyframes starFloat {
@@ -154,7 +152,7 @@
         }
 
         .flame-core {
-            animation: flameFlicker 2.4s ease-in-out infinite;
+            animation: flameFlicker 2.3s ease-in-out infinite;
         }
 
         .flame-core-2 {
@@ -166,7 +164,7 @@
         }
 
         .flame-halo {
-            animation: flameHalo 2.8s ease-in-out infinite;
+            animation: flameHalo 2.7s ease-in-out infinite;
         }
 
         .flame-halo-2 {
@@ -204,15 +202,14 @@
             animation: spinVinyl 9.5s linear infinite;
         }
 
-        /* Vintage turntable tonearm pivot & realistic vinyl sheen */
-        .turntable-plinth {
+        /* Dark walnut & brushed brass turntable console */
+        .turntable-console {
             background:
-                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
-                linear-gradient(145deg, #FDF7F2 0%, #F4E6DC 55%, #EAD6C8 100%);
+                radial-gradient(circle at 18% 12%, rgba(232, 207, 162, 0.14) 0%, transparent 50%),
+                linear-gradient(145deg, #27151B 0%, #1C0F14 58%, #150B0F 100%);
             box-shadow:
-                0 22px 48px -16px rgba(110, 43, 66, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.92),
-                inset 0 -2px 6px rgba(138, 102, 82, 0.14);
+                0 30px 70px -20px rgba(27, 14, 19, 0.55),
+                inset 0 1px 0 rgba(232, 207, 162, 0.25);
         }
 
         .vinyl-disc-realistic {
@@ -229,13 +226,13 @@
                 ),
                 repeating-radial-gradient(
                     circle at center,
-                    #1B1216 0px,
-                    #1B1216 2px,
-                    #291C22 3px,
-                    #170F13 4px
+                    #181014 0px,
+                    #181014 2px,
+                    #261A20 3px,
+                    #120C0F 4px
                 );
             box-shadow:
-                0 14px 28px -8px rgba(27, 18, 22, 0.45),
+                0 16px 32px -8px rgba(0, 0, 0, 0.65),
                 inset 0 0 0 2px rgba(255, 255, 255, 0.08);
         }
 
@@ -249,7 +246,7 @@
             transform: rotate(2deg);
         }
 
-        /* Smooth accordion / letter unfold using CSS grid rows */
+        /* Letter unfold accordion */
         .letter-grid {
             display: grid;
             grid-template-rows: 0fr;
@@ -264,23 +261,20 @@
             overflow: hidden;
         }
 
-        /* Enhanced stationery texture with delicate cotton fiber & double-frame depth */
+        /* Tactile letter stationery */
         .stationery-sheet {
             background-color: #FFFDFB;
             background-image:
-                repeating-linear-gradient(0deg, rgba(197, 155, 95, 0.025) 0px, rgba(197, 155, 95, 0.025) 1px, transparent 1px, transparent 28px),
-                radial-gradient(rgba(181, 93, 118, 0.055) 0.85px, transparent 0),
-                radial-gradient(rgba(197, 155, 95, 0.06) 0.85px, transparent 0),
-                linear-gradient(165deg, #FFFDFB 0%, #FCF5EE 52%, #F8EAE0 100%);
-            background-size: 100% 28px, 22px 22px, 31px 31px, 100% 100%;
-            background-position: 0 12px, 0 0, 11px 15px, 0 0;
+                repeating-linear-gradient(0deg, rgba(196, 154, 91, 0.03) 0px, rgba(196, 154, 91, 0.03) 1px, transparent 1px, transparent 30px),
+                radial-gradient(rgba(177, 78, 105, 0.05) 0.85px, transparent 0),
+                linear-gradient(165deg, #FFFDFB 0%, #FCF6EE 52%, #F7EBDF 100%);
+            background-size: 100% 30px, 24px 24px, 100% 100%;
             box-shadow:
-                0 24px 60px -18px rgba(110, 43, 66, 0.16),
-                0 4px 16px -4px rgba(46, 30, 36, 0.06),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                0 28px 70px -20px rgba(36, 20, 25, 0.22),
+                0 4px 18px -4px rgba(36, 20, 25, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
-        /* Envelope triangular flap & realistic unsealing motion */
         .envelope-flap {
             transform-origin: top center;
             transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
@@ -289,16 +283,15 @@
 
         .envelope-flap.is-unsealed {
             transform: perspective(900px) rotateX(180deg);
-            opacity: 0.18;
+            opacity: 0.16;
             pointer-events: none;
         }
 
-        /* Prominent organic wax seal medallion */
         .wax-seal-medallion {
             background: radial-gradient(circle at 34% 30%, #D96B88 0%, #B34866 48%, #7E2740 88%, #5E1A2E 100%);
             box-shadow:
-                0 14px 28px -6px rgba(94, 26, 46, 0.45),
-                0 4px 10px rgba(46, 30, 36, 0.2),
+                0 16px 32px -6px rgba(94, 26, 46, 0.48),
+                0 4px 12px rgba(36, 20, 25, 0.24),
                 inset 0 2px 5px rgba(255, 226, 234, 0.45),
                 inset 0 -4px 8px rgba(58, 12, 26, 0.55);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
@@ -307,13 +300,12 @@
         .wax-seal-medallion:hover {
             transform: scale(1.06) rotate(-2deg);
             box-shadow:
-                0 18px 34px -6px rgba(94, 26, 46, 0.52),
-                0 0 26px rgba(229, 152, 170, 0.45),
+                0 20px 38px -6px rgba(94, 26, 46, 0.54),
+                0 0 28px rgba(226, 149, 169, 0.42),
                 inset 0 2px 6px rgba(255, 232, 238, 0.55),
                 inset 0 -4px 8px rgba(58, 12, 26, 0.55);
         }
 
-        /* Letter unfold paper reveal */
         .letter-paper-reveal {
             opacity: 0;
             transform: translateY(-14px) scale(0.985);
@@ -325,10 +317,10 @@
             transform: translateY(0) scale(1);
         }
 
-        /* Floral gentle sway */
+        /* Bouquet gentle sway */
         @keyframes gentleSway {
-            0%, 100% { transform: rotate(-1.2deg); }
-            50% { transform: rotate(1.4deg); }
+            0%, 100% { transform: rotate(-1.1deg); }
+            50% { transform: rotate(1.3deg); }
         }
 
         .bouquet-sway {
@@ -336,39 +328,39 @@
             animation: gentleSway 6.5s ease-in-out infinite;
         }
 
-        /* Custom subtle range slider */
+        /* Custom subtle range sliders */
         input[type="range"].warm-slider {
             -webkit-appearance: none;
             appearance: none;
-            height: 6px;
+            height: 5px;
             border-radius: 9999px;
-            background: #EEDCE2;
+            background: rgba(232, 207, 162, 0.25);
             outline: none;
         }
 
         input[type="range"].warm-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             border-radius: 50%;
-            background: #B55D76;
-            border: 2px solid #FFFDFB;
-            box-shadow: 0 2px 6px rgba(110, 43, 66, 0.3);
+            background: #E8CFA2;
+            border: 2px solid #241419;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
             cursor: pointer;
         }
 
         input[type="range"].warm-slider::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             border-radius: 50%;
-            background: #B55D76;
-            border: 2px solid #FFFDFB;
-            box-shadow: 0 2px 6px rgba(110, 43, 66, 0.3);
+            background: #E8CFA2;
+            border: 2px solid #241419;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
             cursor: pointer;
         }
 
-        /* Accessibility: respect reduced-motion preference */
+        /* Reduced Motion Support */
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto;
@@ -404,139 +396,191 @@
         }
     </style>
 </head>
-<body class="ambient-bg font-sans text-espresso antialiased selection:bg-blush/60 selection:text-burgundy">
+<body class="paper-grain font-sans text-espresso antialiased selection:bg-blush/70 selection:text-burgundy">
 
-    <!-- Confetti Overlay Canvas (pointer-events-none so clicks always pass through) -->
+    <!-- Confetti Overlay Canvas -->
     <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
-    <!-- Toast Notification Banner (replaces alert()) -->
+    <!-- Toast Notification Banner -->
     <div id="toast-banner" role="status" aria-live="polite"
-         class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md px-5 py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl border border-gold/40 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
-        <span class="w-2 h-2 rounded-full bg-blush shrink-0"></span>
+         class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md px-5 py-3 rounded-full bg-atelier text-parchment text-xs sm:text-sm font-medium shadow-xl border border-gold/40 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-goldLight shrink-0"></span>
         <span id="toast-message">Ready</span>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- HERO SECTION                                                          -->
+    <!-- FLOATING EDITORIAL NAVIGATION BAR                                     -->
     <!-- ===================================================================== -->
-    <section id="top" class="relative min-h-[92vh] flex items-center justify-center px-4 sm:px-6 pt-14 sm:pt-20 pb-20 overflow-hidden">
+    <header class="fixed top-3.5 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-1.5rem)]">
+        <nav aria-label="Primary sections"
+             class="flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-full bg-parchment/85 backdrop-blur-md border border-gold/35 shadow-soft overflow-x-auto no-scrollbar">
+            <a href="#top"
+               class="px-2.5 py-1 rounded-full font-serif italic font-semibold text-base text-burgundy hover:bg-parchmentDeep transition-colors shrink-0">
+                KJ • XX
+            </a>
+            <span aria-hidden="true" class="h-3.5 w-px bg-gold/35 shrink-0"></span>
+            <a href="#cake-section" class="px-2.5 py-1 rounded-full text-xs font-medium text-muted hover:text-espresso hover:bg-white/80 transition-colors shrink-0">Cake</a>
+            <a href="#flowers-section" class="px-2.5 py-1 rounded-full text-xs font-medium text-muted hover:text-espresso hover:bg-white/80 transition-colors shrink-0">Bouquet</a>
+            <a href="#letter-section" class="px-2.5 py-1 rounded-full text-xs font-medium text-muted hover:text-espresso hover:bg-white/80 transition-colors shrink-0">Letter</a>
+            <a href="#wishes-section" class="px-2.5 py-1 rounded-full text-xs font-medium text-muted hover:text-espresso hover:bg-white/80 transition-colors shrink-0">20 Wishes</a>
+            <a href="#song-section" class="px-2.5 py-1 rounded-full text-xs font-medium text-muted hover:text-espresso hover:bg-white/80 transition-colors shrink-0">Serenade</a>
+            <span aria-hidden="true" class="h-3.5 w-px bg-gold/35 shrink-0"></span>
+            <button id="nav-audio-toggle" type="button" aria-label="Toggle birthday song"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-espresso hover:bg-burgundy text-parchment text-[11px] font-medium transition-colors cursor-pointer shrink-0">
+                <span id="nav-audio-dot" class="w-1.5 h-1.5 rounded-full bg-goldLight"></span>
+                <span id="nav-audio-label">Play</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO COVER: EDITORIAL ARCH & COUNTDOWN                                -->
+    <!-- ===================================================================== -->
+    <section id="top" class="relative min-h-[94vh] flex items-center justify-center px-4 sm:px-6 pt-24 pb-16 overflow-hidden">
         <!-- Floating Rose Petals Layer -->
         <div id="petals-container" aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
-        <!-- Soft Ambient Radial Glows -->
-        <div aria-hidden="true" class="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-blush/25 blur-3xl"></div>
+        <!-- Subtle Architectural Framing Lines -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-4 sm:inset-8 rounded-[2.5rem] border border-gold/25"></div>
 
-        <div class="relative z-10 max-w-4xl mx-auto text-center">
-            <!-- Milestone Pill Badge -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 border border-gold/40 shadow-sm mb-6">
-                <span class="w-2 h-2 rounded-full bg-roseDeep"></span>
-                <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-burgundy font-semibold">
-                    15 February 2007 — 15 February 2027 • Turning Twenty
-                </span>
-            </div>
-
-            <!-- Main Editorial Heading -->
-            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold text-espresso leading-[1.1] tracking-tight">
-                Happy 20th Birthday,
-                <span class="block italic text-roseDeep font-normal mt-1">Khushi Ji</span>
-            </h1>
-
-            <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-lg text-muted leading-relaxed">
-                For <strong class="font-medium text-espresso">Khushi Jakhwal</strong> — a quiet celebration of twenty years of warmth, kindness, and grace, crafted as a small keepsake for your special day.
-            </p>
-
-            <!-- Live Countdown Card -->
-            <div id="countdown-view" class="mt-9 max-w-xl mx-auto rounded-[2rem] bg-white/85 backdrop-blur-sm border border-roseSoft/35 shadow-soft p-5 sm:p-7">
-                <p class="text-[11px] uppercase tracking-[0.22em] text-roseDeep font-semibold mb-4">
-                    Counting Down to 15 February 2027
-                </p>
-                <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
-                    <div class="rounded-2xl bg-cream border border-gold/30 py-3 px-2">
-                        <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-semibold text-espresso tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Days</span>
+        <div class="relative z-10 max-w-5xl mx-auto w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Editorial Cover Column -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 border border-gold/40 shadow-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-roseDeep"></span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-burgundy font-semibold">
+                            15 Feb 2007 — 15 Feb 2027 • Volume XX
+                        </span>
                     </div>
-                    <div class="rounded-2xl bg-cream border border-gold/30 py-3 px-2">
-                        <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-semibold text-espresso tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Hours</span>
-                    </div>
-                    <div class="rounded-2xl bg-cream border border-gold/30 py-3 px-2">
-                        <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-semibold text-espresso tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Minutes</span>
-                    </div>
-                    <div class="rounded-2xl bg-cream border border-gold/30 py-3 px-2">
-                        <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-semibold text-roseDeep tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Seconds</span>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold text-espresso leading-[1.04] tracking-tight">
+                        Happy 20th Birthday,
+                        <span class="block italic text-roseDeep font-normal mt-1">Khushi Ji</span>
+                    </h1>
+
+                    <p class="mt-5 max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-muted leading-relaxed">
+                        A private keepsake edition for <strong class="font-semibold text-espresso">Khushi Jakhwal</strong> — celebrating twenty years of quiet warmth, natural grace, and bright beginnings.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="#cake-section"
+                           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-espresso hover:bg-burgundy text-parchment text-xs sm:text-sm font-medium shadow-md transition-all">
+                            <span>Begin the Celebration</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </a>
+                        <a href="#letter-section"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/85 hover:bg-blush/30 text-burgundy border border-gold/40 text-xs sm:text-sm font-medium shadow-sm transition-all">
+                            <span>Open Sealed Letter</span>
+                        </a>
                     </div>
                 </div>
-            </div>
 
-            <!-- Post-Birthday Celebration State Banner -->
-            <div id="birthday-celebration-view" class="hidden mt-9 max-w-xl mx-auto rounded-[2rem] bg-gradient-to-r from-white via-blush/30 to-white border border-gold/50 shadow-glow p-6 sm:p-8">
-                <span class="text-xs uppercase tracking-[0.24em] text-roseDeep font-semibold">15 February 2027</span>
-                <h2 class="font-serif italic text-3xl sm:text-4xl text-burgundy mt-1">
-                    Happy 20th Birthday, Khushi Ji! Today is your day ✨
-                </h2>
-                <p class="mt-2 text-xs sm:text-sm text-muted">
-                    May your twentieth year be filled with gentle mornings, bright laughter, and every wish you hold close.
-                </p>
-            </div>
+                <!-- Right Ornamental Crest & Live Countdown Plinth -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-[2rem] bg-white/85 backdrop-blur-sm border border-gold/40 shadow-card p-6 sm:p-8 text-center relative overflow-hidden">
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-2.5 rounded-[1.5rem] border border-gold/25"></div>
 
-            <!-- Hero Quick Actions -->
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                <a href="#cake-section"
-                   class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-roseDeep hover:bg-burgundy text-white text-xs sm:text-sm font-medium shadow-md transition-all">
-                    <span>Make a Wish &amp; Cut Cake</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </a>
-                <a href="#letter-section"
-                   class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-blush/25 text-burgundy border border-roseSoft/40 text-xs sm:text-sm font-medium shadow-sm transition-all">
-                    <span>Read Keepsake Letter</span>
-                </a>
+                        <!-- Monogram Crest -->
+                        <div class="relative mx-auto w-20 h-20 rounded-full bg-parchment border border-gold/55 flex flex-col items-center justify-center shadow-sm mb-5">
+                            <span class="font-serif italic text-3xl font-semibold text-burgundy leading-none">KJ</span>
+                            <span class="text-[9px] uppercase tracking-[0.22em] text-gold font-semibold mt-0.5">XX</span>
+                        </div>
+
+                        <!-- Live Countdown View -->
+                        <div id="countdown-view">
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-roseDeep font-semibold mb-4">
+                                Countdown to 15 February 2027
+                            </p>
+                            <div class="grid grid-cols-4 gap-2">
+                                <div class="rounded-2xl bg-parchment border border-gold/30 py-3 px-1.5">
+                                    <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-semibold text-espresso tabular-nums">00</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-muted">Days</span>
+                                </div>
+                                <div class="rounded-2xl bg-parchment border border-gold/30 py-3 px-1.5">
+                                    <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-semibold text-espresso tabular-nums">00</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-muted">Hours</span>
+                                </div>
+                                <div class="rounded-2xl bg-parchment border border-gold/30 py-3 px-1.5">
+                                    <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-semibold text-espresso tabular-nums">00</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-muted">Mins</span>
+                                </div>
+                                <div class="rounded-2xl bg-parchment border border-gold/30 py-3 px-1.5">
+                                    <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-semibold text-roseDeep tabular-nums">00</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-muted">Secs</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post-Birthday Celebration State -->
+                        <div id="birthday-celebration-view" class="hidden py-2">
+                            <span class="text-[11px] uppercase tracking-[0.24em] text-roseDeep font-semibold">15 February 2027</span>
+                            <h2 class="font-serif italic text-3xl text-burgundy mt-1 leading-snug">
+                                Happy 20th Birthday, Khushi Ji! ✨
+                            </h2>
+                            <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
+                                Today is yours — wishing you gentle mornings, bright laughter, and every wish held close.
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-gold/25 flex items-center justify-center gap-4 text-[11px] uppercase tracking-[0.18em] text-muted">
+                            <span>5 Chapters</span>
+                            <span class="text-gold">✦</span>
+                            <span>Interactive Keepsake</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 1: INTERACTIVE PATISSERIE CAKE CUTTING                        -->
+    <!-- CHAPTER I: CANDLELIGHT PATISSERIE CAKE SECTION (DARK ATELIER)         -->
     <!-- ===================================================================== -->
-    <section id="cake-section" class="py-16 sm:py-24 px-4 sm:px-6 bg-white/55 border-y border-roseSoft/20 relative overflow-hidden">
-        <div id="cake-ambient-glow" aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-amber-200/25 blur-3xl transition-opacity duration-700"></div>
+    <section id="cake-section" class="py-20 sm:py-28 px-4 sm:px-6 bg-atelier text-parchment relative overflow-hidden">
+        <!-- Warm Candlelight Halo Behind Cake -->
+        <div id="cake-ambient-glow" aria-hidden="true"
+             class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-amber-300/20 blur-3xl transition-opacity duration-700"></div>
 
         <div class="relative z-10 max-w-5xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs uppercase tracking-[0.22em] text-roseDeep font-semibold">Twentieth Milestone</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mt-2">
-                    Make a Wish &amp; <span class="italic text-roseDeep">Cut the Cake</span>
-                </h2>
-                <p id="cake-instruction-text" class="mt-3 text-sm sm:text-base text-muted">
-                    Step 1: Blow out the “20” candle, take a quiet wish, and then slice a piece for yourself.
-                </p>
-            </div>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.24em] text-goldLight font-semibold">Chapter I • Make a Wish</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-parchment mt-2">
+                        Candlelight &amp; <span class="italic text-blush font-normal">Birthday Cake</span>
+                    </h2>
+                    <p id="cake-instruction-text" class="mt-2.5 text-sm sm:text-base text-parchment/75 max-w-xl">
+                        Step 1: Blow out the “20” candle, take a quiet wish, and then slice a piece for yourself.
+                    </p>
+                </div>
 
-            <div class="rounded-[2.25rem] bg-white/90 border border-gold/35 shadow-card p-5 sm:p-8 md:p-10 relative">
-                <!-- Stage Indicator Header -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-roseSoft/20">
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cream border border-gold/30">
-                        <span id="cake-stage-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        <span id="cake-stage-label" class="text-xs font-medium text-burgundy">Stage 1 of 3 • Candle Lit</span>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/30">
+                        <span id="cake-stage-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="cake-stage-label" class="text-xs font-medium text-goldLight">Stage 1 of 3 • Candle Lit</span>
                     </div>
 
                     <button id="cake-reset-btn" type="button"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream hover:bg-blush/25 text-xs font-medium text-muted hover:text-burgundy border border-roseSoft/30 transition-all cursor-pointer">
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-parchment/85 border border-white/15 transition-all cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 1018.36 5.64" />
                         </svg>
                         <span>Relight &amp; Replay</span>
                     </button>
                 </div>
+            </div>
+
+            <!-- Dark Velvet Stage Frame -->
+            <div class="rounded-[2.25rem] bg-[#251319]/90 border border-gold/30 shadow-card p-5 sm:p-8 md:p-10 relative overflow-hidden">
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,214,153,0.14),transparent_62%)]"></div>
 
                 <!-- Interactive Cake Stage Canvas -->
-                <div class="relative my-4 sm:my-6 flex items-center justify-center">
+                <div class="relative my-2 sm:my-4 flex items-center justify-center">
                     <!-- 3-Second "Make a Wish" Overlay -->
                     <div id="wish-moment-overlay"
-                         class="hidden absolute inset-0 z-20 rounded-3xl bg-espresso/75 backdrop-blur-md flex flex-col items-center justify-center text-center px-6 py-8 text-cream">
+                         class="hidden absolute inset-0 z-20 rounded-3xl bg-atelier/85 backdrop-blur-md flex flex-col items-center justify-center text-center px-6 py-8 text-parchment">
                         <div class="flex items-center gap-3 text-goldLight mb-3">
                             <span class="star-sparkle text-lg">✦</span>
                             <span class="star-sparkle text-2xl" style="animation-delay: 0.4s;">✧</span>
@@ -552,14 +596,13 @@
 
                     <!-- Patisserie Two-Tier Rose & Pearl Cake SVG -->
                     <svg id="birthday-cake-svg" viewBox="0 0 600 450"
-                         class="w-full max-w-[560px] h-auto select-none touch-none overflow-visible"
+                         class="w-full max-w-[540px] h-auto select-none touch-none overflow-visible relative z-10"
                          role="img" aria-label="Realistic two-tier romantic birthday cake for Khushi Ji with 20 topper and candles">
                         <defs>
-                            <!-- Soft Ambient Drop Shadow & Contact Shadows -->
                             <radialGradient id="tableShadowGrad" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#4A1D2D" stop-opacity="0.28" />
-                                <stop offset="55%" stop-color="#6E2B42" stop-opacity="0.12" />
-                                <stop offset="100%" stop-color="#6E2B42" stop-opacity="0" />
+                                <stop offset="0%" stop-color="#090406" stop-opacity="0.65" />
+                                <stop offset="55%" stop-color="#14090D" stop-opacity="0.30" />
+                                <stop offset="100%" stop-color="#14090D" stop-opacity="0" />
                             </radialGradient>
                             <radialGradient id="tierCastShadow" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#5E2337" stop-opacity="0.34" />
@@ -567,7 +610,6 @@
                                 <stop offset="100%" stop-color="#5E2337" stop-opacity="0" />
                             </radialGradient>
 
-                            <!-- Porcelain Stand & Gold Foil Gradients -->
                             <linearGradient id="standPorcelainGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#DFD0C3" />
                                 <stop offset="24%" stop-color="#FFFDFB" />
@@ -583,7 +625,6 @@
                                 <stop offset="100%" stop-color="#8C622B" />
                             </linearGradient>
 
-                            <!-- Lower Tier: Ombré Blush Velvet Buttercream with 3D Cylindrical Shading -->
                             <linearGradient id="lowerTierBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#C97E92" />
                                 <stop offset="18%" stop-color="#EBA9BA" />
@@ -598,7 +639,6 @@
                                 <stop offset="100%" stop-color="#DF95A8" />
                             </radialGradient>
 
-                            <!-- Upper Tier: Whipped Ivory Swiss Meringue Buttercream -->
                             <linearGradient id="upperTierBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#DFCCB9" />
                                 <stop offset="22%" stop-color="#FFFDFB" />
@@ -613,14 +653,12 @@
                                 <stop offset="100%" stop-color="#E7D4C2" />
                             </radialGradient>
 
-                            <!-- Glossy Raspberry-Rose Glaze Drip -->
                             <linearGradient id="ganacheDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                                 <stop offset="0%" stop-color="#D9748F" />
                                 <stop offset="45%" stop-color="#B84F6C" />
                                 <stop offset="100%" stop-color="#7E2942" />
                             </linearGradient>
 
-                            <!-- Realistic Moist Vanilla Sponge & Berry Compote Interior -->
                             <linearGradient id="spongeLeftWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#F9E3BE" />
                                 <stop offset="60%" stop-color="#ECCB99" />
@@ -631,7 +669,6 @@
                                 <stop offset="100%" stop-color="#E5C08D" />
                             </linearGradient>
 
-                            <!-- Shaded English Garden Rose Gradients -->
                             <radialGradient id="roseBlushShade" cx="35%" cy="30%" r="70%">
                                 <stop offset="0%" stop-color="#FFE6EE" />
                                 <stop offset="55%" stop-color="#E78EA6" />
@@ -643,7 +680,6 @@
                                 <stop offset="100%" stop-color="#CFA996" />
                             </radialGradient>
 
-                            <!-- Candle Wax & Luminous Flame -->
                             <linearGradient id="candleWaxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#E6C9A8" />
                                 <stop offset="35%" stop-color="#FFFDFB" />
@@ -657,7 +693,6 @@
                                 <stop offset="100%" stop-color="#E85325" stop-opacity="0" />
                             </radialGradient>
 
-                            <!-- Clip path so the upper tier's carved wedge disappears cleanly when sliced -->
                             <clipPath id="upperTierIntactClip">
                                 <rect x="140" y="130" width="240" height="140" />
                             </clipPath>
@@ -668,39 +703,30 @@
 
                         <!-- Fluted Porcelain Cake Pedestal Stand -->
                         <g id="cake-pedestal">
-                            <!-- Pedestal Foot -->
                             <path d="M188 404 C188 393, 342 393, 342 404 L356 413 C356 421, 174 421, 174 413 Z"
                                   fill="url(#standPorcelainGrad)" stroke="#CBB8A8" stroke-width="1.1" />
                             <ellipse cx="265" cy="413" rx="91" ry="8.5" fill="none" stroke="url(#goldTrimGrad)" stroke-width="1.8" />
-                            <!-- Pedestal Column -->
                             <path d="M242 352 C246 370, 237 387, 224 398 L306 398 C293 387, 284 370, 288 352 Z"
                                   fill="url(#standPorcelainGrad)" stroke="#CBB8A8" stroke-width="1.1" />
                             <ellipse cx="265" cy="374" rx="24" ry="5" fill="none" stroke="url(#goldTrimGrad)" stroke-width="1.4" />
-                            <!-- Porcelain Platter Base & Rim -->
                             <ellipse cx="265" cy="350" rx="192" ry="30" fill="#D8C6B6" />
                             <ellipse cx="265" cy="345" rx="192" ry="30" fill="url(#standPorcelainGrad)" stroke="#CBB8A8" stroke-width="1.2" />
                             <ellipse cx="265" cy="345" rx="181" ry="25.5" fill="none" stroke="url(#goldTrimGrad)" stroke-width="1.6" />
-                            <!-- Contact Shadow Beneath Lower Tier -->
                             <ellipse cx="265" cy="342" rx="154" ry="23" fill="url(#tierCastShadow)" />
                         </g>
 
                         <!-- Lower Tier: Quilted Blush Buttercream & Satin Ribbon -->
                         <g id="cake-lower-tier">
-                            <!-- Lower Tier Cylinder -->
                             <path d="M115 248 L115 334 C115 355, 415 355, 415 334 L415 248 Z"
                                   fill="url(#lowerTierBodyGrad)" />
-                            <!-- Lower Tier Top Surface -->
                             <ellipse cx="265" cy="248" rx="150" ry="25" fill="url(#lowerTierTopGrad)" />
-                            <!-- Soft Specular Rim Highlight -->
                             <path d="M120 250 C165 272, 365 272, 410 250" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.55" />
 
-                            <!-- Subtle Diamond Quilted Buttercream Texture -->
                             <g stroke="#B8687E" stroke-width="0.85" opacity="0.35" fill="none">
                                 <path d="M132 260 L170 336 M170 264 L208 341 M208 267 L246 343 M246 268 L284 343 M284 267 L322 341 M322 264 L360 337 M360 260 L398 332" />
                                 <path d="M398 260 L360 336 M360 264 L322 341 M322 267 L284 343 M284 268 L246 343 M246 267 L208 341 M208 264 L170 337 M170 260 L132 332" />
                             </g>
 
-                            <!-- Edible Gold Sugar Pearls at Quilt Intersections -->
                             <g fill="#F8E2AF" stroke="#A67B3E" stroke-width="0.5">
                                 <circle cx="151" cy="298" r="2.4" />
                                 <circle cx="189" cy="302" r="2.4" />
@@ -710,35 +736,29 @@
                                 <circle cx="379" cy="298" r="2.4" />
                             </g>
 
-                            <!-- Deep Burgundy Velvet Ribbon & Gold-Rimmed "Khushi Ji" Plaque -->
                             <path d="M115 322 C115 343, 415 343, 415 322 L415 334 C415 355, 115 355, 115 334 Z"
                                   fill="#6E283F" opacity="0.92" />
                             <path d="M115 322 C115 343, 415 343, 415 322" fill="none" stroke="url(#goldTrimGrad)" stroke-width="1.1" opacity="0.8" />
                             <rect x="210" y="286" width="110" height="34" rx="17" fill="#FFFDFB" stroke="url(#goldTrimGrad)" stroke-width="2" />
-                            <text x="265" y="308" text-anchor="middle" fill="#6E2B42" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="18">
+                            <text x="265" y="308" text-anchor="middle" fill="#6E2B42" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="19">
                                 Khushi Ji
                             </text>
 
-                            <!-- Cast Shadow From Upper Tier Onto Lower Tier Top -->
                             <ellipse cx="265" cy="247" rx="108" ry="18" fill="url(#tierCastShadow)" />
                         </g>
 
                         <!-- Upper Tier: Whipped Ivory Swiss Meringue & Raspberry Ganache -->
                         <g id="cake-upper-tier" clip-path="url(#upperTierIntactClip)">
-                            <!-- Upper Tier Main Cylinder -->
                             <path d="M167 160 L167 242 C167 259, 363 259, 363 242 L363 160 Z"
                                   fill="url(#upperTierBodyGrad)" />
-                            <!-- Upper Tier Top Surface -->
                             <ellipse cx="265" cy="160" rx="98" ry="19" fill="url(#upperTierTopGrad)" />
 
-                            <!-- Subtle Horizontal Buttercream Spatula Ridges -->
                             <g stroke="#E5D1BE" stroke-width="0.8" fill="none" opacity="0.55">
                                 <path d="M167 192 C210 206, 320 206, 363 192" />
                                 <path d="M167 212 C210 226, 320 226, 363 212" />
                                 <path d="M167 230 C210 244, 320 244, 363 230" />
                             </g>
 
-                            <!-- Glossy Raspberry-Rose Ganache Drip Collar -->
                             <path d="M167 160 C167 149, 363 149, 363 160
                                      L363 183 C359 191, 353 191, 350 181
                                      C346 172, 339 175, 337 194
@@ -755,14 +775,12 @@
                                      C188 196, 181 195, 178 181
                                      C174 173, 169 175, 167 183 Z"
                                   fill="url(#ganacheDripGrad)" />
-                            <!-- Glossy Light Reflection Highlights on Ganache Drips -->
                             <g stroke="#FFD6E2" stroke-width="1.3" stroke-linecap="round" opacity="0.6" fill="none">
                                 <path d="M220 182 L220 193" />
                                 <path d="M279 183 L279 196" />
                                 <path d="M335 181 L335 192" />
                             </g>
 
-                            <!-- Whipped Buttercream Rosette & Pearl Border Along Upper Base -->
                             <g fill="#FFFDFB" stroke="#DECBB8" stroke-width="0.8">
                                 <circle cx="174" cy="246" r="4.8" />
                                 <circle cx="186" cy="249" r="4.8" />
@@ -781,20 +799,16 @@
                                 <circle cx="353" cy="246" r="4.8" />
                             </g>
 
-                            <!-- Dimensional Buttercream Garden Roses & Eucalyptus Leaves -->
-                            <!-- Left Crown Cluster -->
                             <g transform="translate(194, 155)">
                                 <path d="M-16 5 Q-28 -3 -24 -13 Q-12 -11 -7 0 Z" fill="#5D7664" />
                                 <path d="M-6 9 Q-18 14 -22 6 Q-14 -1 -5 3 Z" fill="#76907D" />
                                 <circle cx="0" cy="0" r="14" fill="url(#roseBlushShade)" />
                                 <path d="M-9 -3 C-6 -12, 6 -12, 9 -3 C10 6, -10 6, -9 -3 Z" fill="#F6B8C9" />
                                 <path d="M-4 -1 C-2 -6, 3 -6, 4 -1 C4 3, -4 3, -4 -1 Z" fill="#9E3F5B" />
-                                <!-- Ivory Companion Bud -->
                                 <circle cx="16" cy="4" r="9" fill="url(#roseCreamShade)" />
                                 <circle cx="16" cy="4" r="4" fill="#E3C3B1" />
                             </g>
 
-                            <!-- Lower-Left Tier Cascade Rose -->
                             <g transform="translate(212, 236)">
                                 <path d="M-15 3 Q-25 -6 -18 -13 Q-9 -9 -6 0 Z" fill="#5D7664" />
                                 <circle cx="0" cy="0" r="11.5" fill="url(#roseBlushShade)" />
@@ -802,36 +816,28 @@
                                 <circle cx="0" cy="0" r="3" fill="#9E3F5B" />
                             </g>
 
-                            <!-- Empty Recessed Wedge Notch Revealed When Cut -->
-                            <!-- Geometry matches the movable slice wedge exactly: Apex (265,160), Front Edge (336,176), Back Rim (362,158) -->
                             <g id="cake-empty-notch" class="opacity-0 transition-opacity duration-300">
-                                <!-- Dark Recessed Shadow Pocket on Top -->
                                 <polygon points="265,160 362,158 336,176" fill="#6F3748" />
-                                <!-- Back Interior Cut Wall (Moist Vanilla Sponge + Berry Jam + Cream) -->
                                 <polygon points="265,160 362,158 362,240 265,240" fill="url(#spongeBackWallGrad)" />
                                 <line x1="265" y1="186" x2="362" y2="184" stroke="#993B54" stroke-width="4.5" />
                                 <line x1="265" y1="213" x2="362" y2="211" stroke="#F4E7DA" stroke-width="4.5" />
-                                <!-- Left Interior Cut Wall -->
                                 <polygon points="265,160 336,176 336,249 265,240" fill="url(#spongeLeftWallGrad)" stroke="#CFA872" stroke-width="0.7" />
                                 <line x1="265" y1="186" x2="336" y2="201" stroke="#B54967" stroke-width="4.5" />
                                 <line x1="265" y1="213" x2="336" y2="226" stroke="#FFFDFB" stroke-width="4.5" />
-                                <!-- Soft Inner Corner Shadow Crease -->
                                 <line x1="265" y1="160" x2="265" y2="240" stroke="#7A4B2A" stroke-width="1.5" opacity="0.45" />
                             </g>
                         </g>
 
-                        <!-- Small Porcelain Dessert Plate for Separated Slice -->
+                        <!-- Dessert Plate for Separated Slice -->
                         <g id="mini-slice-plate" class="opacity-0 transition-opacity duration-700" transform="translate(362, 248)">
                             <ellipse cx="42" cy="51" rx="68" ry="16" fill="#D8C6B6" />
                             <ellipse cx="42" cy="48" rx="68" ry="16" fill="url(#standPorcelainGrad)" stroke="#CBB8A8" stroke-width="1.1" />
                             <ellipse cx="42" cy="48" rx="59" ry="12" fill="none" stroke="url(#goldTrimGrad)" stroke-width="1.2" />
                         </g>
 
-                        <!-- Movable Carved Cake Slice Wedge (Matches Upper Tier Frosting, Ganache & Rose) -->
+                        <!-- Movable Carved Cake Slice Wedge -->
                         <g id="cake-slice-movable">
-                            <!-- Left Cut Face (Sponge + Raspberry Jam + Vanilla Cream Layers) -->
                             <polygon points="265,160 336,176 336,249 265,240" fill="url(#spongeLeftWallGrad)" stroke="#D4AF7A" stroke-width="0.8" />
-                            <!-- Subtle Sponge Crumb Texture Dots -->
                             <g fill="#C6975C" opacity="0.45">
                                 <circle cx="286" cy="175" r="1.1" />
                                 <circle cx="312" cy="182" r="1.2" />
@@ -840,29 +846,20 @@
                                 <circle cx="288" cy="228" r="1.1" />
                                 <circle cx="315" cy="234" r="1" />
                             </g>
-                            <!-- Raspberry Compote & Chantilly Cream Filling Layers -->
                             <line x1="265" y1="186" x2="336" y2="201" stroke="#B54967" stroke-width="4.5" />
                             <line x1="265" y1="213" x2="336" y2="226" stroke="#FFFDFB" stroke-width="4.5" />
 
-                            <!-- Outer Curved Swiss Meringue Wall of Slice -->
                             <path d="M336 176 C348 171, 358 165, 363 160 L363 242 C358 246, 348 248, 336 249 Z"
                                   fill="url(#upperTierBodyGrad)" />
-                            <!-- Matching Spatula Ridges on Slice Exterior -->
                             <path d="M336 199 C348 195, 358 190, 363 186" stroke="#E5D1BE" stroke-width="0.8" fill="none" opacity="0.6" />
                             <path d="M336 219 C348 215, 358 210, 363 206" stroke="#E5D1BE" stroke-width="0.8" fill="none" opacity="0.6" />
-
-                            <!-- Top Wedge Frosting -->
                             <polygon points="265,160 363,160 336,176" fill="url(#upperTierTopGrad)" />
-
-                            <!-- Matching Raspberry Ganache Drip on Slice Rim -->
                             <path d="M336 176 C348 171, 358 165, 363 160 L363 183 C359 191, 353 191, 350 181 C346 172, 339 175, 337 194 C336 196, 336 196, 336 194 Z"
                                   fill="url(#ganacheDripGrad)" />
 
-                            <!-- Matching Pearl Border at Base of Slice -->
                             <circle cx="341" cy="249" r="4.8" fill="#FFFDFB" stroke="#DECBB8" stroke-width="0.8" />
                             <circle cx="353" cy="246" r="4.8" fill="#FFFDFB" stroke="#DECBB8" stroke-width="0.8" />
 
-                            <!-- Sculpted Garden Rose & Leaf Seated on Top of the Slice -->
                             <g transform="translate(331, 162)">
                                 <path d="M10 2 Q20 -4 17 -11 Q9 -9 5 -1 Z" fill="#5D7664" />
                                 <circle cx="0" cy="0" r="10.5" fill="url(#roseBlushShade)" />
@@ -871,9 +868,9 @@
                             </g>
                         </g>
 
-                        <!-- Interactive Cutting Guide Line & Patisserie Cake Server Knife -->
+                        <!-- Interactive Cutting Guide Line & Patisserie Knife -->
                         <g id="cake-knife-guide" class="hidden pointer-events-none">
-                            <line x1="265" y1="160" x2="340" y2="177" stroke="#B55D76" stroke-width="2" stroke-dasharray="5 4" />
+                            <line x1="265" y1="160" x2="340" y2="177" stroke="#F4CBD5" stroke-width="2" stroke-dasharray="5 4" />
                             <g transform="translate(342, 130) rotate(-22)">
                                 <path d="M0 18 L64 14 C72 14, 76 18, 72 23 L0 26 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" />
                                 <rect x="-34" y="16" width="34" height="10" rx="5" fill="#6E283F" stroke="#C59B5F" stroke-width="1.2" />
@@ -884,103 +881,93 @@
                         <g id="candle-20" transform="translate(265, 152)"
                            role="button" tabindex="0" aria-label="Blow out the 20 birthday candles"
                            class="cursor-pointer focus:outline-none">
-                            <!-- Gold-Foil "20" Cake Topper Stem Inserted Naturally Into Frosting -->
                             <line x1="0" y1="-22" x2="0" y2="4" stroke="url(#goldTrimGrad)" stroke-width="2.6" stroke-linecap="round" />
                             <ellipse cx="0" cy="4" rx="5" ry="1.8" fill="#E5D2BF" />
-                            <!-- Elegant Serif "20" Emblem -->
                             <g transform="translate(0, -26)">
-                                <circle cx="0" cy="-12" r="22" fill="#FFFDFB" fill-opacity="0.92" stroke="url(#goldTrimGrad)" stroke-width="1.8" />
+                                <circle cx="0" cy="-12" r="22" fill="#FFFDFB" fill-opacity="0.94" stroke="url(#goldTrimGrad)" stroke-width="1.8" />
                                 <text x="0" y="-4" text-anchor="middle" fill="url(#goldTrimGrad)" stroke="#8F652E" stroke-width="0.7"
-                                      font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="25">20</text>
+                                      font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="26">20</text>
                             </g>
 
-                            <!-- Left Slim Taper Candle Seated in Buttercream Rosette -->
                             <g transform="translate(-34, 2)">
                                 <ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#FFFDFB" stroke="#DECBB8" stroke-width="0.9" />
                                 <rect x="-3.4" y="-36" width="6.8" height="38" rx="2.5" fill="url(#candleWaxGrad)" stroke="#CFAF8B" stroke-width="0.7" />
-                                <!-- Spiral Gold Stripe on Candle -->
                                 <path d="M-3.2 -28 L3.2 -22 M-3.2 -18 L3.2 -12 M-3.2 -8 L3.2 -2" stroke="#C59B5F" stroke-width="1" opacity="0.75" />
                                 <line x1="0" y1="-36" x2="0" y2="-43" stroke="#3E2A30" stroke-width="1.7" stroke-linecap="round" />
                             </g>
 
-                            <!-- Right Slim Taper Candle Seated in Buttercream Rosette -->
                             <g transform="translate(34, 2)">
                                 <ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#FFFDFB" stroke="#DECBB8" stroke-width="0.9" />
                                 <rect x="-3.4" y="-36" width="6.8" height="38" rx="2.5" fill="url(#candleWaxGrad)" stroke="#CFAF8B" stroke-width="0.7" />
-                                <!-- Spiral Gold Stripe on Candle -->
                                 <path d="M-3.2 -28 L3.2 -22 M-3.2 -18 L3.2 -12 M-3.2 -8 L3.2 -2" stroke="#C59B5F" stroke-width="1" opacity="0.75" />
                                 <line x1="0" y1="-36" x2="0" y2="-43" stroke="#3E2A30" stroke-width="1.7" stroke-linecap="round" />
                             </g>
 
-                            <!-- Lit Candle Flames -->
+                            <!-- Lit Candle Flames (transform-origin centered at ±34px) -->
                             <g id="candle-flame-group" transform="translate(0, -37)">
-                                <!-- Left Flame -->
-                                <ellipse cx="-34" cy="-16" rx="15" ry="21" fill="#FFBE55" class="flame-halo flame-halo-2" />
+                                <ellipse cx="-34" cy="-16" rx="16" ry="22" fill="#FFBE55" class="flame-halo flame-halo-2" />
                                 <path d="M-34 -29 C-27 -19, -26 -10, -34 -6 C-42 -10, -41 -19, -34 -29 Z"
                                       fill="url(#flameInnerGrad)" class="flame-core flame-core-2" />
-                                <!-- Right Flame -->
-                                <ellipse cx="34" cy="-16" rx="15" ry="21" fill="#FFBE55" class="flame-halo flame-halo-0" />
+
+                                <ellipse cx="34" cy="-16" rx="16" ry="22" fill="#FFBE55" class="flame-halo flame-halo-0" />
                                 <path d="M34 -29 C41 -19, 42 -10, 34 -6 C26 -10, 27 -19, 34 -29 Z"
                                       fill="url(#flameInnerGrad)" class="flame-core flame-core-0" />
                             </g>
 
                             <!-- Smoke Wisps When Blown Out -->
                             <g id="candle-smoke-group" class="hidden" transform="translate(0, -44)">
-                                <path d="M-34 0 Q-40 -14 -31 -26 Q-25 -38 -33 -50" fill="none" stroke="#9D8A90" stroke-width="2" stroke-linecap="round" class="smoke-wisp" />
-                                <path d="M34 0 Q40 -14 31 -26 Q25 -38 33 -50" fill="none" stroke="#9D8A90" stroke-width="2" stroke-linecap="round" class="smoke-wisp" style="animation-delay: 0.2s;" />
+                                <path d="M-34 0 Q-40 -14 -31 -26 Q-25 -38 -33 -50" fill="none" stroke="#DFCBD1" stroke-width="2" stroke-linecap="round" class="smoke-wisp" />
+                                <path d="M34 0 Q40 -14 31 -26 Q25 -38 33 -50" fill="none" stroke="#DFCBD1" stroke-width="2" stroke-linecap="round" class="smoke-wisp" style="animation-delay: 0.2s;" />
                             </g>
                         </g>
                     </svg>
                 </div>
 
-                <!-- Action Buttons & Status Caption -->
-                <div class="pt-4 border-t border-roseSoft/20 flex flex-col items-center gap-4">
-                    <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+                <!-- Action Bar -->
+                <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                    <p id="cake-status-caption" class="text-xs sm:text-sm text-parchment/75 text-center sm:text-left">
+                        Tap “Blow Out the Candle” or click the flame to begin your birthday wish.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
                         <button id="blow-candle-btn" type="button"
-                                class="px-6 py-3 rounded-full bg-roseDeep hover:bg-burgundy disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium shadow-md transition-all cursor-pointer">
+                                class="px-6 py-2.5 rounded-full bg-roseDeep hover:bg-burgundy disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium shadow-md transition-all cursor-pointer">
                             Blow Out the Candle
                         </button>
 
                         <button id="cut-cake-btn" type="button" disabled
-                                class="px-6 py-3 rounded-full bg-espresso hover:bg-burgundy disabled:opacity-40 disabled:cursor-not-allowed text-cream text-xs sm:text-sm font-medium shadow-md transition-all cursor-pointer">
+                                class="px-6 py-2.5 rounded-full bg-goldLight hover:bg-gold disabled:opacity-35 disabled:cursor-not-allowed text-espresso text-xs sm:text-sm font-semibold shadow-md transition-all cursor-pointer">
                             Cut a Slice
                         </button>
                     </div>
-
-                    <p id="cake-status-caption" class="text-xs sm:text-sm text-muted text-center">
-                        Tap “Blow Out the Candle” or click the flame to begin your birthday wish.
-                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 2: BOTANICAL DIGITAL BOUQUET                                  -->
+    <!-- CHAPTER II: BOTANICAL DIGITAL BOUQUET                                 -->
     <!-- ===================================================================== -->
-    <section id="flowers-section" class="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+    <section id="flowers-section" class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs uppercase tracking-[0.22em] text-roseDeep font-semibold">For Khushi Ji</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mt-2">
-                    A Bouquet That <span class="italic text-roseDeep">Never Fades</span>
+                <span class="text-xs uppercase tracking-[0.24em] text-roseDeep font-semibold">Chapter II • Botanical Keepsake</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-2">
+                    A Bouquet That <span class="italic text-roseDeep font-normal">Never Fades</span>
                 </h2>
                 <p class="mt-3 text-sm sm:text-base text-muted">
-                    Tap any bloom in the vase or choose below to discover why it was chosen for your twentieth birthday.
+                    Select any bloom in the crystal vase or choose a stem from the botanical index below.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <!-- Left: Realistic Botanical Bouquet in Translucent Crystal Glass Vase -->
+                <!-- Left: Botanical Specimen Plate in Arch Frame -->
                 <div class="lg:col-span-6 flex justify-center">
-                    <div class="w-full max-w-[440px] rounded-[2.25rem] bg-gradient-to-b from-white/95 via-[#FCF6F2]/90 to-[#F5EAE2]/90 border border-roseSoft/35 shadow-card p-5 sm:p-7 flex items-center justify-center relative overflow-hidden">
-                        <!-- Soft Studio Window Light Wash -->
-                        <div aria-hidden="true" class="pointer-events-none absolute -top-12 -left-12 w-56 h-56 rounded-full bg-white/80 blur-2xl"></div>
-                        <div aria-hidden="true" class="pointer-events-none absolute bottom-6 right-4 w-44 h-44 rounded-full bg-blush/20 blur-2xl"></div>
+                    <div class="w-full max-w-[440px] rounded-t-[13rem] rounded-b-[2rem] bg-gradient-to-b from-white via-[#FCF6F0] to-[#F3E7DC] border border-gold/40 shadow-card p-6 sm:p-8 flex items-center justify-center relative overflow-hidden">
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-t-[12.25rem] rounded-b-[1.5rem] border border-gold/25"></div>
 
                         <svg viewBox="0 0 400 450" class="w-full h-auto overflow-visible relative z-10" role="img" aria-label="Realistic botanical bouquet of peonies, garden roses, cherry blossoms, jasmine, and eucalyptus in a crystal glass vase">
                             <defs>
-                                <!-- Soft Drop Shadows for Botanical Depth -->
                                 <filter id="bloomDepthShadow" x="-20%" y="-20%" width="140%" height="140%">
                                     <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#4A1D2D" flood-opacity="0.22" />
                                 </filter>
@@ -991,14 +978,12 @@
                                     <feDropShadow dx="1" dy="4" stdDeviation="3.5" flood-color="#283A2E" flood-opacity="0.20" />
                                 </filter>
 
-                                <!-- Tabletop Contact Shadow -->
                                 <radialGradient id="vaseContactShadow" cx="50%" cy="50%" r="50%">
                                     <stop offset="0%" stop-color="#3E1D28" stop-opacity="0.32" />
                                     <stop offset="55%" stop-color="#6E2B42" stop-opacity="0.12" />
                                     <stop offset="100%" stop-color="#6E2B42" stop-opacity="0" />
                                 </radialGradient>
 
-                                <!-- Natural Botanical Foliage Gradients -->
                                 <linearGradient id="eucalyptusLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" stop-color="#9EB5A5" />
                                     <stop offset="52%" stop-color="#6F8A77" />
@@ -1010,7 +995,6 @@
                                     <stop offset="100%" stop-color="#334B37" />
                                 </linearGradient>
 
-                                <!-- Multi-Tone Ruffled Peony Petal Gradients -->
                                 <radialGradient id="peonyPetalOuter" cx="35%" cy="25%" r="75%">
                                     <stop offset="0%" stop-color="#FFF4F7" />
                                     <stop offset="48%" stop-color="#F7C2D1" />
@@ -1028,7 +1012,6 @@
                                     <stop offset="100%" stop-color="#9E3C59" />
                                 </radialGradient>
 
-                                <!-- Spiral English Garden Rose Gradients -->
                                 <radialGradient id="gardenRoseOuter" cx="32%" cy="28%" r="75%">
                                     <stop offset="0%" stop-color="#FCE3EA" />
                                     <stop offset="55%" stop-color="#E589A3" />
@@ -1040,7 +1023,6 @@
                                     <stop offset="100%" stop-color="#7D2942" />
                                 </radialGradient>
 
-                                <!-- Delicate Cherry Blossom & Ivory Jasmine Gradients -->
                                 <radialGradient id="sakuraPetalGrad" cx="45%" cy="30%" r="70%">
                                     <stop offset="0%" stop-color="#FFFFFF" />
                                     <stop offset="65%" stop-color="#FAD9E4" />
@@ -1052,7 +1034,6 @@
                                     <stop offset="100%" stop-color="#DFCBB9" />
                                 </radialGradient>
 
-                                <!-- Realistic Crystal Glass Vase, Water Refraction & Silk Ribbon -->
                                 <linearGradient id="crystalGlassBody" x1="0%" y1="0%" x2="100%" y2="0%">
                                     <stop offset="0%" stop-color="#C9D6DC" stop-opacity="0.68" />
                                     <stop offset="14%" stop-color="#FFFFFF" stop-opacity="0.88" />
@@ -1080,14 +1061,10 @@
                                 </linearGradient>
                             </defs>
 
-                            <!-- Grounded Tabletop Shadow -->
                             <ellipse cx="200" cy="424" rx="102" ry="15" fill="url(#vaseContactShadow)" />
 
-                            <!-- Swaying Botanical Arrangement -->
                             <g class="bouquet-sway">
-                                <!-- Back-Layer Eucalyptus Branches & Serrated Rose Foliage -->
                                 <g filter="url(#foliageShadow)">
-                                    <!-- Left Silver-Dollar Eucalyptus Sprig -->
                                     <path d="M188 286 Q142 222 104 152" stroke="#536E5B" stroke-width="2.6" stroke-linecap="round" fill="none" />
                                     <g fill="url(#eucalyptusLeafGrad)" stroke="#486150" stroke-width="0.6">
                                         <ellipse cx="145" cy="222" rx="15" ry="10" transform="rotate(-35 145 222)" />
@@ -1096,13 +1073,11 @@
                                         <ellipse cx="110" cy="170" rx="12.5" ry="8.5" transform="rotate(20 110 170)" />
                                         <ellipse cx="105" cy="150" rx="11" ry="7.5" transform="rotate(-25 105 150)" />
                                     </g>
-                                    <!-- Delicate Leaf Midribs -->
                                     <g stroke="#B8CEBF" stroke-width="0.7" opacity="0.65">
                                         <line x1="136" y1="228" x2="154" y2="216" />
                                         <line x1="119" y1="190" x2="134" y2="178" />
                                     </g>
 
-                                    <!-- Right Eucalyptus & Deep Rose Foliage -->
                                     <path d="M212 286 Q258 220 298 156" stroke="#4D6855" stroke-width="2.6" stroke-linecap="round" fill="none" />
                                     <g fill="url(#eucalyptusLeafGrad)" stroke="#486150" stroke-width="0.6">
                                         <ellipse cx="255" cy="220" rx="15" ry="10" transform="rotate(34 255 220)" />
@@ -1112,7 +1087,6 @@
                                         <ellipse cx="297" cy="152" rx="10.5" ry="7.5" transform="rotate(28 297 152)" />
                                     </g>
 
-                                    <!-- Foreground Sculpted Rose Leaves with Central Veins -->
                                     <g fill="url(#roseLeafGrad)" stroke="#2F4633" stroke-width="0.6">
                                         <path d="M168 232 C142 228, 126 212, 124 196 C144 195, 160 208, 168 232 Z" />
                                         <path d="M232 228 C258 224, 274 208, 276 192 C256 191, 240 204, 232 228 Z" />
@@ -1125,7 +1099,6 @@
                                     </g>
                                 </g>
 
-                                <!-- Upper Stems Entering Vase Neck -->
                                 <g stroke="#4E6A56" stroke-width="3.4" stroke-linecap="round" fill="none">
                                     <path d="M196 292 Q180 218 156 138" />
                                     <path d="M204 292 Q220 218 244 146" />
@@ -1134,14 +1107,13 @@
                                     <path d="M200 292 Q200 200 200 102" />
                                 </g>
 
-                                <!-- Baby's Breath (Gypsophila) Airy Panicle Cluster (Clickable) -->
+                                <!-- Baby's Breath -->
                                 <g data-flower="babysbreath" role="button" tabindex="0" aria-label="Select Baby's Breath bloom meaning"
                                    class="cursor-pointer focus:outline-none" filter="url(#petalSoftShadow)">
                                     <g stroke="#7A9480" stroke-width="1.2" fill="none">
                                         <path d="M200 156 L184 114 M200 156 L201 94 M200 156 L218 112 M184 114 L172 100 M218 112 L230 98" />
                                         <path d="M150 178 L134 156 M250 180 L266 158" />
                                     </g>
-                                    <!-- Multi-Floret Delicate White Clusters -->
                                     <g fill="#FFFDFB" stroke="#E4D3C5" stroke-width="0.7">
                                         <circle cx="201" cy="92" r="6.2" />
                                         <circle cx="195" cy="96" r="4.8" />
@@ -1163,10 +1135,9 @@
                                     </g>
                                 </g>
 
-                                <!-- Cherry Blossom Branch with Notched Petals & Stamens (Clickable) -->
+                                <!-- Cherry Blossom -->
                                 <g data-flower="blossom" role="button" tabindex="0" aria-label="Select Cherry Blossom bloom meaning"
                                    transform="translate(114, 190)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
-                                    <!-- Secondary Blossom Bud -->
                                     <g transform="translate(-22, -20) scale(0.68) rotate(-18)">
                                         <path d="M0 -18 C7 -18, 10 -8, 0 0 C-10 -8, -7 -18, 0 -18 Z" fill="url(#sakuraPetalGrad)" />
                                         <path d="M17 -6 C19 1, 10 7, 0 0 C4 -11, 13 -12, 17 -6 Z" fill="url(#sakuraPetalGrad)" />
@@ -1175,7 +1146,6 @@
                                         <path d="M-17 -6 C-13 -12, -4 -11, 0 0 C-10 7, -19 1, -17 -6 Z" fill="url(#sakuraPetalGrad)" />
                                         <circle cx="0" cy="0" r="4" fill="#B84B68" />
                                     </g>
-                                    <!-- Main Open Sakura Blossom -->
                                     <g stroke="#DC8CA4" stroke-width="0.6">
                                         <path d="M0 -24 C7 -24, 11 -18, 9 -10 C7 -4, 3 -1, 0 0 C-3 -1, -7 -4, -9 -10 C-11 -18, -7 -24, 0 -24 Z" fill="url(#sakuraPetalGrad)" />
                                         <path d="M23 -7 C25 0, 20 6, 12 7 C6 8, 2 4, 0 0 C2 -3, 6 -7, 12 -9 C19 -11, 21 -13, 23 -7 Z" fill="url(#sakuraPetalGrad)" />
@@ -1183,7 +1153,6 @@
                                         <path d="M-14 20 C-19 16, -16 15, -12 10 C-8 4, -3 1, 0 0 C3 3, 6 8, 3 14 C-1 21, -8 24, -14 20 Z" fill="url(#sakuraPetalGrad)" />
                                         <path d="M-23 -7 C-21 -13, -19 -11, -12 -9 C-6 -7, -2 -3, 0 0 C-2 4, -6 8, -12 7 C-20 6, -25 0, -23 -7 Z" fill="url(#sakuraPetalGrad)" />
                                     </g>
-                                    <!-- Crimson Heart & Delicate Anther Filaments -->
                                     <circle cx="0" cy="0" r="6" fill="#A63F5C" />
                                     <g stroke="#F7D994" stroke-width="0.9">
                                         <line x1="0" y1="0" x2="-5" y2="-8" />
@@ -1199,10 +1168,9 @@
                                     </g>
                                 </g>
 
-                                <!-- Sculpted White Jasmine Star Blooms (Clickable) -->
+                                <!-- White Jasmine -->
                                 <g data-flower="jasmine" role="button" tabindex="0" aria-label="Select White Jasmine bloom meaning"
                                    transform="translate(284, 192)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
-                                    <!-- Companion Jasmine Bud -->
                                     <g transform="translate(20, -22) scale(0.65) rotate(22)" stroke="#D9C5B2" stroke-width="0.7">
                                         <path d="M0 -24 C8 -15, 8 -5, 0 0 C-8 -5, -8 -15, 0 -24 Z" fill="url(#jasminePetalGrad)" />
                                         <path d="M23 -7 C16 3, 6 5, 0 0 C3 -9, 12 -12, 23 -7 Z" fill="url(#jasminePetalGrad)" />
@@ -1211,7 +1179,6 @@
                                         <path d="M-23 -7 C-12 -12, -3 -9, 0 0 C-6 5, -16 3, -23 -7 Z" fill="url(#jasminePetalGrad)" />
                                         <circle cx="0" cy="0" r="4.5" fill="#E3BE78" />
                                     </g>
-                                    <!-- Main Star-Shaped Jasmine Flower -->
                                     <g stroke="#D9C4B0" stroke-width="0.75">
                                         <path d="M0 -27 C9 -17, 9 -6, 0 0 C-9 -6, -9 -17, 0 -27 Z" fill="url(#jasminePetalGrad)" />
                                         <path d="M26 -8 C18 3, 7 6, 0 0 C4 -10, 14 -14, 26 -8 Z" fill="url(#jasminePetalGrad)" />
@@ -1219,7 +1186,6 @@
                                         <path d="M-16 22 C-16 10, -10 1, 0 0 C3 9, -4 19, -16 22 Z" fill="url(#jasminePetalGrad)" />
                                         <path d="M-26 -8 C-14 -14, -4 -10, 0 0 C-7 6, -18 3, -26 -8 Z" fill="url(#jasminePetalGrad)" />
                                     </g>
-                                    <!-- Subtle Petal Creases -->
                                     <g stroke="#E6D5C3" stroke-width="0.6" opacity="0.7">
                                         <line x1="0" y1="-3" x2="0" y2="-20" />
                                         <line x1="3" y1="-1" x2="19" y2="-6" />
@@ -1229,10 +1195,9 @@
                                     <circle cx="-1.5" cy="-1.5" r="2" fill="#FFF2CC" />
                                 </g>
 
-                                <!-- Lush Multi-Layered Blush Peony (Clickable Focal Bloom) -->
+                                <!-- Blush Peony -->
                                 <g data-flower="peony" role="button" tabindex="0" aria-label="Select Blush Peony bloom meaning"
                                    transform="translate(156, 138)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
-                                    <!-- Outer Ruffled Guard Petals -->
                                     <g stroke="#C66B86" stroke-width="0.65">
                                         <path d="M-38 -6 C-44 -26, -18 -42, 0 -34 C18 -42, 44 -26, 38 -6 C46 14, 28 36, 0 34 C-28 36, -46 14, -38 -6 Z"
                                               fill="url(#peonyPetalOuter)" />
@@ -1242,14 +1207,12 @@
                                         <ellipse cx="20" cy="16" rx="19" ry="14" transform="rotate(-22 20 16)" fill="url(#peonyPetalOuter)" />
                                         <ellipse cx="0" cy="22" rx="22" ry="14" fill="url(#peonyPetalOuter)" />
                                     </g>
-                                    <!-- Middle Cupped Ruffled Petals -->
                                     <g filter="url(#petalSoftShadow)" stroke="#BE5E7A" stroke-width="0.6">
                                         <path d="M-24 -8 C-26 -24, -6 -30, 0 -22 C6 -30, 26 -24, 24 -8 C28 8, 16 22, 0 20 C-16 22, -28 8, -24 -8 Z"
                                               fill="url(#peonyPetalMid)" />
                                         <path d="M-18 4 C-22 -8, -8 -18, 0 -12 C8 -18, 22 -8, 18 4 C14 16, -14 16, -18 4 Z"
                                               fill="url(#peonyPetalMid)" />
                                     </g>
-                                    <!-- Inner Crown Petals & Golden Stamen Heart -->
                                     <path d="M-12 -2 C-14 -14, 14 -14, 12 -2 C10 10, -10 10, -12 -2 Z"
                                           fill="url(#peonyPetalHeart)" stroke="#B55470" stroke-width="0.5" />
                                     <circle cx="0" cy="-1" r="5.5" fill="#E8B85D" />
@@ -1260,10 +1223,9 @@
                                     </g>
                                 </g>
 
-                                <!-- Spiral English Garden Rose (Clickable Focal Bloom) -->
+                                <!-- Soft Pink Rose -->
                                 <g data-flower="rose" role="button" tabindex="0" aria-label="Select Soft Pink Rose bloom meaning"
                                    transform="translate(244, 146)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
-                                    <!-- Outer Reflexed Rose Petals -->
                                     <g stroke="#A84764" stroke-width="0.65">
                                         <path d="M0 -34 C18 -34, 34 -20, 32 -2 C36 16, 20 33, 0 32 C-20 33, -36 16, -32 -2 C-34 -20, -18 -34, 0 -34 Z"
                                               fill="url(#gardenRoseOuter)" />
@@ -1272,7 +1234,6 @@
                                         <path d="M26 -8 C28 10, 14 26, -4 24 C-20 22, -26 4, -14 -10 C-2 -22, 24 -22, 26 -8 Z"
                                               fill="url(#gardenRoseOuter)" />
                                     </g>
-                                    <!-- Layered Spiral Inner Cup -->
                                     <g filter="url(#petalSoftShadow)" stroke="#8F334E" stroke-width="0.6">
                                         <path d="M-17 -4 C-16 -18, 12 -20, 17 -6 C20 8, 6 19, -8 16 C-18 13, -18 4, -17 -4 Z"
                                               fill="url(#gardenRoseInner)" />
@@ -1284,19 +1245,14 @@
                                 </g>
                             </g>
 
-                            <!-- Realistic Translucent Crystal Glass Vase with Water & Submerged Stems -->
+                            <!-- Crystal Glass Vase -->
                             <g id="crystal-glass-vase">
-                                <!-- Glass Vase Back Wall -->
                                 <path d="M158 262 L242 262 L234 288 L260 398 C260 416, 140 416, 140 398 L166 288 Z"
                                       fill="#E8F0F3" fill-opacity="0.45" stroke="#B7C7CF" stroke-width="1.3" />
-
-                                <!-- Water Body Inside Vase -->
                                 <path d="M153 324 L247 324 L257 396 C257 411, 143 411, 143 396 Z"
                                       fill="url(#crystalWaterFill)" />
-                                <!-- Meniscus Water Surface Ellipse -->
                                 <ellipse cx="200" cy="324" rx="47" ry="6.5" fill="#EBF6F9" fill-opacity="0.72" stroke="#AFC9D1" stroke-width="1" />
 
-                                <!-- Submerged Stems Refracted Inside Water -->
                                 <g stroke="#445E4C" stroke-width="3" stroke-linecap="round" opacity="0.78">
                                     <line x1="194" y1="288" x2="176" y2="394" />
                                     <line x1="200" y1="288" x2="196" y2="398" />
@@ -1305,31 +1261,24 @@
                                     <line x1="210" y1="292" x2="184" y2="395" />
                                 </g>
 
-                                <!-- Heavy Crystal Glass Base -->
                                 <path d="M142 392 C142 406, 258 406, 258 392 L260 401 C260 418, 140 418, 140 401 Z"
                                       fill="url(#glassBaseThick)" stroke="#A9BAC2" stroke-width="1.2" />
-
-                                <!-- Front Crystal Glass Wall & Specular Studio Reflections -->
                                 <path d="M158 262 L242 262 L234 288 L260 398 C260 416, 140 416, 140 398 L166 288 Z"
                                       fill="url(#crystalGlassBody)" stroke="#BACAD2" stroke-width="1.4" />
-                                <!-- Crisp Vertical Glass Light Streaks -->
+
                                 <path d="M174 294 L156 394" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.72" />
                                 <path d="M181 296 L166 392" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
                                 <path d="M230 296 L246 392" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45" />
 
-                                <!-- Polished Glass Lip Rim -->
                                 <ellipse cx="200" cy="262" rx="42" ry="6.5" fill="#FFFFFF" fill-opacity="0.55" stroke="#B6C6CE" stroke-width="1.4" />
 
-                                <!-- Hand-Tied Silk Grosgrain Ribbon Around Vase Neck -->
                                 <path d="M164 284 Q200 293 236 284 L234 293 Q200 302 166 293 Z"
                                       fill="url(#silkRibbonGrad)" filter="url(#petalSoftShadow)" />
-                                <!-- Sculpted Silk Bow Loops & Knot -->
                                 <path d="M200 290 C183 277, 173 283, 176 292 C179 299, 191 295, 200 290 Z"
                                       fill="#C46580" stroke="#8A3750" stroke-width="0.6" />
                                 <path d="M200 290 C217 277, 227 283, 224 292 C221 299, 209 295, 200 290 Z"
                                       fill="#C46580" stroke="#8A3750" stroke-width="0.6" />
                                 <rect x="195" y="285" width="10" height="10" rx="3" fill="#9E425D" />
-                                <!-- Flowing Silk Ribbon Tails -->
                                 <path d="M197 294 Q188 314 182 332" fill="none" stroke="#B3536E" stroke-width="3.6" stroke-linecap="round" />
                                 <path d="M203 294 Q212 314 218 332" fill="none" stroke="#9E425D" stroke-width="3.6" stroke-linecap="round" />
                             </g>
@@ -1337,11 +1286,14 @@
                     </div>
                 </div>
 
-                <!-- Right: Bloom Meaning Card & Selector Pills -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="rounded-[2rem] bg-white/90 border border-gold/35 shadow-soft p-6 sm:p-8">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream border border-roseSoft/30 text-xs text-roseDeep font-medium mb-4">
-                            <span>Botanical Meaning</span>
+                <!-- Right: Specimen Card & Botanical Index -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="rounded-[2rem] bg-white/95 border border-gold/35 shadow-soft p-6 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-gold/35 text-[11px] uppercase tracking-[0.18em] text-burgundy font-semibold">
+                                Specimen Note
+                            </span>
+                            <span class="font-serif italic text-base text-gold">Forever Blooming</span>
                         </div>
 
                         <h3 id="flower-title" class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
@@ -1354,42 +1306,41 @@
                             Peonies open slowly and generously—much like the quiet comfort your presence brings. For your twentieth year, I wish you days that unfold softly and leave you smiling without even realizing why.
                         </p>
 
-                        <!-- Bloom Selector Pills -->
-                        <div class="mt-6 pt-5 border-t border-roseSoft/20">
+                        <div class="mt-6 pt-5 border-t border-gold/25">
                             <p class="text-[11px] uppercase tracking-[0.18em] text-muted font-semibold mb-3">
-                                Explore Each Bloom
+                                Botanical Index
                             </p>
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" data-flower-btn="peony"
-                                        class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-roseDeep text-white transition-all cursor-pointer">
-                                    Blush Peony
+                                        class="flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-espresso text-parchment transition-all cursor-pointer">
+                                    01 • Blush Peony
                                 </button>
                                 <button type="button" data-flower-btn="rose"
-                                        class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-muted hover:text-burgundy border border-roseSoft/30 transition-all cursor-pointer">
-                                    Soft Pink Rose
+                                        class="flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-parchment text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
+                                    02 • Soft Pink Rose
                                 </button>
                                 <button type="button" data-flower-btn="blossom"
-                                        class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-muted hover:text-burgundy border border-roseSoft/30 transition-all cursor-pointer">
-                                    Cherry Blossom
+                                        class="flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-parchment text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
+                                    03 • Cherry Blossom
                                 </button>
                                 <button type="button" data-flower-btn="jasmine"
-                                        class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-muted hover:text-burgundy border border-roseSoft/30 transition-all cursor-pointer">
-                                    White Jasmine
+                                        class="flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-parchment text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
+                                    04 • White Jasmine
                                 </button>
                                 <button type="button" data-flower-btn="babysbreath"
-                                        class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-muted hover:text-burgundy border border-roseSoft/30 transition-all cursor-pointer">
-                                    Baby’s Breath
+                                        class="flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-parchment text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
+                                    05 • Baby’s Breath
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="rounded-2xl bg-cream/90 border border-gold/30 px-5 py-4 flex items-center gap-3.5">
-                        <span class="w-9 h-9 rounded-full bg-white border border-gold/40 flex items-center justify-center text-roseDeep font-serif italic text-base shrink-0">
+                    <div class="rounded-2xl bg-parchmentDeep/75 border border-gold/30 px-5 py-4 flex items-center gap-3.5">
+                        <span class="w-9 h-9 rounded-full bg-white border border-gold/45 flex items-center justify-center text-burgundy font-serif italic text-base shrink-0">
                             20
                         </span>
                         <p class="text-xs sm:text-sm text-muted leading-relaxed">
-                            Every stem in this arrangement was chosen to wish <strong class="font-medium text-espresso">Khushi Ji</strong> a gentle, radiant twentieth year.
+                            Every stem in this arrangement was gathered to wish <strong class="font-medium text-espresso">Khushi Ji</strong> a gentle, radiant twentieth year.
                         </p>
                     </div>
                 </div>
@@ -1398,47 +1349,40 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 3: WAX-SEALED PERSONAL LETTER                                 -->
+    <!-- CHAPTER III: WAX-SEALED PERSONAL LETTER                               -->
     <!-- ===================================================================== -->
-    <section id="letter-section" class="py-14 sm:py-20 px-4 sm:px-6 bg-white/55 border-y border-roseSoft/20 relative overflow-hidden">
-        <!-- Soft romantic ambient glow behind envelope -->
-        <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-blush/20 blur-3xl"></div>
+    <section id="letter-section" class="py-20 sm:py-28 px-4 sm:px-6 bg-parchmentDeep/65 border-y border-gold/25 relative overflow-hidden">
+        <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blush/25 blur-3xl"></div>
 
         <div class="relative z-10 max-w-3xl mx-auto">
-            <div class="text-center max-w-xl mx-auto mb-9">
-                <span class="text-xs uppercase tracking-[0.22em] text-roseDeep font-semibold">Sealed With Care</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mt-2">
-                    A Letter for <span class="italic text-roseDeep">Khushi Ji</span>
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-[0.24em] text-roseDeep font-semibold">Chapter III • Sealed With Care</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-2">
+                    A Letter for <span class="italic text-roseDeep font-normal">Khushi Ji</span>
                 </h2>
                 <p class="mt-2.5 text-sm sm:text-base text-muted">
-                    Break the wax seal below to unfold a personal keepsake written for your twentieth birthday.
+                    Break the wax seal below to unfold a personal note written for your twentieth birthday.
                 </p>
             </div>
 
-            <!-- Layered Envelope & Stationery Card -->
             <div class="relative">
-                <!-- Subtle stacked paper backing for realistic stationery depth -->
-                <div aria-hidden="true" class="hidden sm:block absolute -inset-x-2 -bottom-2 top-2.5 rounded-[2rem] bg-[#F4E6DC]/80 border border-gold/30 -rotate-[0.55deg]"></div>
-                <div aria-hidden="true" class="hidden sm:block absolute -inset-x-1 -bottom-1 top-1.5 rounded-[1.95rem] bg-[#FAF0E8]/90 border border-roseSoft/30 rotate-[0.4deg]"></div>
+                <!-- Stacked stationery sheets underneath -->
+                <div aria-hidden="true" class="hidden sm:block absolute -inset-x-2 -bottom-2.5 top-3 rounded-[2rem] bg-[#EBDDD0]/85 border border-gold/30 -rotate-[0.55deg]"></div>
+                <div aria-hidden="true" class="hidden sm:block absolute -inset-x-1 -bottom-1 top-1.5 rounded-[1.95rem] bg-[#F6ECE3]/90 border border-roseSoft/30 rotate-[0.4deg]"></div>
 
                 <div class="relative stationery-sheet rounded-[1.85rem] border border-gold/45 p-5 sm:p-8 md:p-10 overflow-hidden">
-                    <!-- Decorative Inner Gold Double-Hairline Border -->
                     <div aria-hidden="true" class="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-[1.45rem] border border-gold/30"></div>
 
-                    <!-- Botanical Gold Corner Filigree SVG Accents -->
+                    <!-- Gold Corner Filigree -->
                     <svg aria-hidden="true" class="pointer-events-none absolute top-3.5 left-3.5 w-12 h-12 sm:w-14 sm:h-14 text-gold/55" viewBox="0 0 64 64" fill="none">
                         <path d="M6 46 C6 20 20 6 46 6" stroke="currentColor" stroke-width="1.2" />
                         <path d="M12 36 C12 22 22 12 36 12" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" />
                         <circle cx="15" cy="15" r="2.2" fill="currentColor" />
-                        <path d="M24 9 Q28 14 23 18 Q19 14 24 9 Z" fill="currentColor" opacity="0.55" />
-                        <path d="M9 24 Q14 28 18 23 Q14 19 9 24 Z" fill="currentColor" opacity="0.55" />
                     </svg>
                     <svg aria-hidden="true" class="pointer-events-none absolute top-3.5 right-3.5 w-12 h-12 sm:w-14 sm:h-14 text-gold/55 scale-x-[-1]" viewBox="0 0 64 64" fill="none">
                         <path d="M6 46 C6 20 20 6 46 6" stroke="currentColor" stroke-width="1.2" />
                         <path d="M12 36 C12 22 22 12 36 12" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" />
                         <circle cx="15" cy="15" r="2.2" fill="currentColor" />
-                        <path d="M24 9 Q28 14 23 18 Q19 14 24 9 Z" fill="currentColor" opacity="0.55" />
-                        <path d="M9 24 Q14 28 18 23 Q14 19 9 24 Z" fill="currentColor" opacity="0.55" />
                     </svg>
                     <svg aria-hidden="true" class="pointer-events-none absolute bottom-3.5 left-3.5 w-12 h-12 sm:w-14 sm:h-14 text-gold/55 scale-y-[-1]" viewBox="0 0 64 64" fill="none">
                         <path d="M6 46 C6 20 20 6 46 6" stroke="currentColor" stroke-width="1.2" />
@@ -1449,7 +1393,7 @@
                         <circle cx="15" cy="15" r="2.2" fill="currentColor" />
                     </svg>
 
-                    <!-- Subtle Shallow Envelope Flap Accent -->
+                    <!-- Envelope Flap -->
                     <div id="envelope-flap-visual" aria-hidden="true" class="envelope-flap pointer-events-none absolute inset-x-0 top-0 h-16 sm:h-20 overflow-hidden opacity-75">
                         <svg viewBox="0 0 800 96" preserveAspectRatio="none" class="w-full h-full">
                             <defs>
@@ -1463,10 +1407,10 @@
                         </svg>
                     </div>
 
-                    <!-- Envelope / Seal Header -->
+                    <!-- Envelope Header -->
                     <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-5 border-b border-gold/25">
                         <div class="flex items-start gap-3">
-                            <div class="hidden sm:flex w-10 h-10 rounded-xl bg-white/85 border border-gold/40 items-center justify-center text-roseDeep shadow-sm shrink-0 mt-0.5">
+                            <div class="hidden sm:flex w-10 h-10 rounded-xl bg-white/90 border border-gold/40 items-center justify-center text-roseDeep shadow-sm shrink-0 mt-0.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                                 </svg>
@@ -1479,7 +1423,7 @@
                         </div>
 
                         <button id="toggle-letter-btn" type="button" aria-expanded="false" aria-controls="letter-unfold-panel"
-                                class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-roseDeep hover:bg-burgundy text-white text-xs sm:text-sm font-medium shadow-sm transition-all cursor-pointer">
+                                class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso hover:bg-burgundy text-parchment text-xs sm:text-sm font-medium shadow-sm transition-all cursor-pointer">
                             <span class="w-5 h-5 rounded-full bg-gold/30 border border-goldLight flex items-center justify-center font-serif italic text-xs">
                                 KJ
                             </span>
@@ -1487,15 +1431,12 @@
                         </button>
                     </div>
 
-                    <!-- Prominent Wax Seal & Envelope Centerpiece When Sealed -->
+                    <!-- Sealed Wax Teaser -->
                     <div id="letter-sealed-teaser" class="relative z-10 py-6 sm:py-8 px-2 text-center">
-                        <!-- Subtle Silk Ribbon Band Behind the Wax Seal -->
                         <div aria-hidden="true" class="pointer-events-none absolute left-8 right-8 top-[4.5rem] sm:top-[5rem] h-[1.5px] bg-gradient-to-r from-transparent via-gold/45 to-transparent"></div>
 
-                        <!-- Sculpted Wax Seal Button -->
                         <button id="wax-seal-trigger" type="button" aria-label="Unseal birthday letter"
                                 class="wax-seal-medallion relative mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/50">
-                            <!-- Organic Irregular Wax Rim & Embossed Botanical Crest SVG -->
                             <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
                                 <defs>
                                     <radialGradient id="waxHighlight" cx="35%" cy="30%" r="65%">
@@ -1504,20 +1445,16 @@
                                         <stop offset="100%" stop-color="#4A1223" stop-opacity="0.4" />
                                     </radialGradient>
                                 </defs>
-                                <!-- Organic Hand-Pressed Wax Outer Drip Contour -->
                                 <path d="M70 5 C86 4 103 10 115 22 C128 34 135 52 134 70 C135 88 127 106 114 118 C101 130 85 136 70 135 C53 136 37 129 25 117 C12 105 5 87 6 70 C5 52 13 34 25 22 C37 10 53 4 70 5 Z"
                                       fill="url(#waxHighlight)" stroke="#5E192D" stroke-width="1.5" />
-                                <!-- Recessed Inner Stamp Ring -->
                                 <circle cx="70" cy="70" r="47" fill="none" stroke="#F7D5DF" stroke-width="1.4" opacity="0.65" />
                                 <circle cx="70" cy="70" r="42" fill="none" stroke="#E7CFA3" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.85" />
-                                <!-- Tiny Botanical Laurel Sprigs Framing Monogram -->
                                 <path d="M35 82 Q30 70 35 58" fill="none" stroke="#F6D8B8" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
                                 <path d="M105 82 Q110 70 105 58" fill="none" stroke="#F6D8B8" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
-                                <!-- Embossed Gold-Tinted Monogram -->
-                                <text x="70" y="75" text-anchor="middle" fill="#FCE7C8" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="31" letter-spacing="1">
+                                <text x="70" y="75" text-anchor="middle" fill="#FCE7C8" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="34" letter-spacing="1">
                                     KJ
                                 </text>
-                                <text x="70" y="95" text-anchor="middle" fill="#F6D2DC" font-family="'DM Sans', sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.4">
+                                <text x="70" y="95" text-anchor="middle" fill="#F6D2DC" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.4">
                                     15 • 02 • 27
                                 </text>
                             </svg>
@@ -1532,7 +1469,6 @@
                             </p>
                         </div>
 
-                        <!-- Subtle Postage / Keepsake Metadata Footer Inside Envelope -->
                         <div class="mt-6 pt-4 border-t border-gold/20 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-muted/85">
                             <span>Born 15 Feb 2007</span>
                             <span class="text-gold">✦</span>
@@ -1542,18 +1478,17 @@
                         </div>
                     </div>
 
-                    <!-- Unfolding Letter Body (Smooth CSS Grid + Paper Reveal Transition) -->
+                    <!-- Unfolding Letter Body -->
                     <div id="letter-unfold-panel" class="letter-grid relative z-10">
                         <div class="letter-grid-inner">
-                            <div class="letter-paper-reveal pt-5 sm:pt-7 px-1 sm:px-3 space-y-4 font-serif text-lg sm:text-[20px] text-espresso leading-[1.75]">
-                                <!-- Delicate Ornamental Divider -->
+                            <div class="letter-paper-reveal pt-5 sm:pt-7 px-1 sm:px-3 space-y-4 font-serif text-lg sm:text-[21px] text-espresso leading-[1.75]">
                                 <div class="flex items-center justify-center gap-3 text-gold/75">
                                     <span class="h-px w-10 bg-gold/40"></span>
                                     <span class="text-xs">✦</span>
                                     <span class="h-px w-10 bg-gold/40"></span>
                                 </div>
 
-                                <p class="italic text-2xl sm:text-[25px] text-burgundy">Dearest Khushi Ji,</p>
+                                <p class="italic text-2xl sm:text-[27px] text-burgundy">Dearest Khushi Ji,</p>
 
                                 <p class="first-letter:float-left first-letter:font-serif first-letter:text-5xl sm:first-letter:text-6xl first-letter:leading-[0.85] first-letter:pr-3 first-letter:pt-1 first-letter:text-roseDeep first-letter:font-semibold">
                                     Turning twenty feels like stepping onto a sunlit balcony overlooking a wider horizon—still holding onto everything that made you who you are, while welcoming every gentle new chapter waiting ahead. Since 15 February 2007, the world has been lucky to have your warmth in it.
@@ -1574,7 +1509,7 @@
                                             Warmly, someone who’s always cheering for you
                                         </p>
                                     </div>
-                                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-gold/35 text-xs font-sans text-burgundy self-start sm:self-end">
+                                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-gold/35 text-xs font-sans text-burgundy self-start sm:self-end">
                                         <span class="w-1.5 h-1.5 rounded-full bg-roseDeep"></span>
                                         <span>15 • 02 • 2027</span>
                                     </div>
@@ -1588,32 +1523,38 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: 20 BIRTHDAY WISHES                                         -->
+    <!-- CHAPTER IV: TWENTY BIRTHDAY WISHES ARCHIVE                            -->
     <!-- ===================================================================== -->
-    <section id="wishes-section" class="py-16 sm:py-24 px-4 sm:px-6">
+    <section id="wishes-section" class="py-20 sm:py-28 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs uppercase tracking-[0.22em] text-roseDeep font-semibold">Twenty Milestones</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mt-2">
-                    Wishes for Your <span class="italic text-roseDeep">20th Year</span>
-                </h2>
-                <p class="mt-3 text-sm sm:text-base text-muted">
-                    Filter by mood or tap any wish card to reveal a hidden keepsake note underneath.
-                </p>
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.24em] text-roseDeep font-semibold">Chapter IV • Twenty Milestones</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-2">
+                        Wishes for Your <span class="italic text-roseDeep font-normal">20th Year</span>
+                    </h2>
+                    <p class="mt-2.5 text-sm sm:text-base text-muted max-w-xl">
+                        Filter by mood or tap any wish card to reveal a hidden keepsake note underneath.
+                    </p>
+                </div>
 
-                <!-- Filter Buttons -->
-                <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
-                    <button type="button" data-wish-filter="all" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-roseDeep text-white shadow-sm transition-all cursor-pointer">
+                <!-- Filter & Reveal Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-wish-filter="all" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-espresso text-parchment shadow-sm transition-all cursor-pointer">
                         All 20 Wishes
                     </button>
-                    <button type="button" data-wish-filter="warmth" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-roseSoft/35 transition-all cursor-pointer">
+                    <button type="button" data-wish-filter="warmth" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
                         Warmth &amp; Peace
                     </button>
-                    <button type="button" data-wish-filter="dreams" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-roseSoft/35 transition-all cursor-pointer">
+                    <button type="button" data-wish-filter="dreams" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
                         Dreams &amp; Growth
                     </button>
-                    <button type="button" data-wish-filter="joy" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-roseSoft/35 transition-all cursor-pointer">
+                    <button type="button" data-wish-filter="joy" class="wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer">
                         Joy &amp; Laughter
+                    </button>
+                    <button id="reveal-all-notes-btn" type="button"
+                            class="px-3.5 py-2 rounded-full text-xs font-medium bg-parchmentDeep hover:bg-goldLight/40 text-burgundy border border-gold/40 transition-all cursor-pointer">
+                        Reveal All Notes
                     </button>
                 </div>
             </div>
@@ -1623,70 +1564,56 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 5: BIRTHDAY SONG & VINYL PLAYER                               -->
+    <!-- CHAPTER V: MIDNIGHT TURNTABLE & BIRTHDAY SERENADE                     -->
     <!-- ===================================================================== -->
-    <section id="song-section" class="py-16 sm:py-24 px-4 sm:px-6 bg-white/55 border-y border-roseSoft/20 relative overflow-hidden">
-        <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-goldLight/20 blur-3xl"></div>
-
-        <div class="relative z-10 max-w-4xl mx-auto">
+    <section id="song-section" class="py-20 sm:py-28 px-4 sm:px-6 bg-parchmentDeep/55 border-y border-gold/25 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs uppercase tracking-[0.22em] text-roseDeep font-semibold">Gentle Serenade</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mt-2">
-                    A Song for <span class="italic text-roseDeep">Khushi Ji</span>
+                <span class="text-xs uppercase tracking-[0.24em] text-roseDeep font-semibold">Chapter V • Gentle Serenade</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-2">
+                    A Song for <span class="italic text-roseDeep font-normal">Khushi Ji</span>
                 </h2>
-                <p class="mt-3 text-sm sm:text-base text-muted">
+                <p class="mt-2.5 text-sm sm:text-base text-muted">
                     A soft felt-piano &amp; music-box arrangement of “Happy Birthday” with synchronized lyrics.
                 </p>
             </div>
 
-            <!-- Vintage Turntable Console Card -->
-            <div class="turntable-plinth rounded-[2.25rem] border border-gold/40 p-5 sm:p-8 md:p-10 relative">
-                <!-- Subtle Inner Brass Hairline Frame -->
-                <div aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-[1.85rem] border border-gold/25"></div>
+            <!-- Dark Walnut & Brass Turntable Console -->
+            <div class="turntable-console rounded-[2.25rem] border border-gold/40 p-6 sm:p-8 md:p-10 text-parchment relative">
+                <div aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-[1.85rem] border border-gold/20"></div>
 
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 items-center">
-                    <!-- Left: Compact Vintage Turntable Platter & Tonearm -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Vinyl Platter & Pivoting Tonearm -->
                     <div class="md:col-span-5 flex flex-col items-center justify-center">
-                        <div class="relative w-52 h-52 sm:w-56 sm:h-56 rounded-[1.75rem] bg-[#EFE0D4]/90 border border-gold/40 shadow-inner flex items-center justify-center p-3">
-                            <!-- Corner Turntable Brass Rivets -->
+                        <div class="relative w-52 h-52 sm:w-56 sm:h-56 rounded-[1.75rem] bg-[#120A0D] border border-gold/30 shadow-inner flex items-center justify-center p-3">
                             <span aria-hidden="true" class="absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-gold/70"></span>
                             <span aria-hidden="true" class="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-gold/70"></span>
                             <span aria-hidden="true" class="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-gold/70"></span>
 
-                            <!-- Recessed Platter Ring -->
                             <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-[#24181D] p-1.5 shadow-md flex items-center justify-center relative">
-                                <!-- Spinning Vinyl Record -->
                                 <div id="vinyl-disc"
                                      class="vinyl-disc-realistic w-full h-full rounded-full flex items-center justify-center relative">
-                                    <!-- Outer Lead-In & Inner Run-Out Groove Rings -->
                                     <div class="absolute inset-2.5 rounded-full border border-white/10 pointer-events-none"></div>
                                     <div class="absolute inset-6 rounded-full border border-white/[0.07] pointer-events-none"></div>
                                     <div class="absolute inset-10 rounded-full border border-goldLight/20 pointer-events-none"></div>
 
-                                    <!-- Refined Vintage Paper Center Label -->
                                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#FFFDFB] via-[#F9E3E9] to-[#E9B4C3] flex flex-col items-center justify-center text-burgundy shadow-md border-2 border-gold relative">
                                         <span class="text-[6.5px] uppercase tracking-[0.2em] text-roseDeep font-semibold leading-none">Side A</span>
                                         <span class="font-serif italic font-semibold text-base sm:text-lg leading-tight text-espresso">KJ</span>
                                         <span class="text-[6px] uppercase tracking-[0.16em] text-muted leading-none">15•02•27</span>
-                                        <!-- Center Spindle Hole & Brass Pin -->
                                         <span class="absolute w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldLight to-gold border border-espresso/40 shadow-sm"></span>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Pivoting Vintage Tonearm SVG -->
                             <svg id="turntable-tonearm" aria-hidden="true" viewBox="0 0 90 150"
                                  class="tonearm-assembly pointer-events-none absolute -top-1 -right-1 w-20 h-32 sm:w-[5.5rem] sm:h-36 overflow-visible">
-                                <!-- Tonearm Gimbal Base -->
                                 <circle cx="22" cy="22" r="14" fill="#E7CFA3" stroke="#9E7740" stroke-width="1.5" />
                                 <circle cx="22" cy="22" r="8" fill="#FFFDFB" stroke="#C59B5F" stroke-width="1.2" />
                                 <circle cx="22" cy="22" r="3" fill="#6E2B42" />
-                                <!-- Counterweight -->
                                 <rect x="16" y="4" width="12" height="8" rx="2" fill="#8C6836" />
-                                <!-- S-Curved Brass Arm -->
                                 <path d="M22 22 L22 72 Q22 92 12 108 L6 122" fill="none" stroke="#C59B5F" stroke-width="3.2" stroke-linecap="round" />
                                 <path d="M22 22 L22 72 Q22 92 12 108 L6 122" fill="none" stroke="#FFF4DC" stroke-width="1" stroke-linecap="round" opacity="0.75" />
-                                <!-- Rose-Gold Headshell & Stylus -->
                                 <g transform="translate(6, 122) rotate(24)">
                                     <rect x="-4" y="-2" width="8" height="14" rx="2" fill="#6E2B42" stroke="#E7CFA3" stroke-width="1" />
                                     <circle cx="0" cy="11" r="1.5" fill="#FFFDFB" />
@@ -1694,34 +1621,34 @@
                             </svg>
                         </div>
 
-                        <div class="mt-3 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted font-medium">
+                        <div class="mt-3.5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-goldLight/80 font-medium">
                             <span id="turntable-status-dot" class="w-1.5 h-1.5 rounded-full bg-gold transition-colors"></span>
                             <span id="turntable-status-text">33⅓ RPM • Stereo Keepsake</span>
                         </div>
                     </div>
 
-                    <!-- Right: Song Metadata, Synchronized Lyrics, Progress & Controls -->
-                    <div class="md:col-span-7 bg-white/85 rounded-[1.6rem] border border-roseSoft/30 p-5 sm:p-6 shadow-sm space-y-4">
+                    <!-- Right: Lyrics Teleprompter & Playback Controls -->
+                    <div class="md:col-span-7 bg-white/[0.04] rounded-[1.6rem] border border-gold/25 p-5 sm:p-6 space-y-4">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-roseDeep font-semibold">
+                                <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-goldLight font-semibold">
                                     <span>Track 01</span>
                                     <span>•</span>
                                     <span>Birthday Edition</span>
                                 </div>
-                                <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-espresso mt-0.5 leading-tight">
+                                <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-parchment mt-0.5 leading-tight">
                                     Happy Birthday, Dear Khushi Ji
                                 </h3>
-                                <p class="text-xs sm:text-sm text-muted mt-0.5">Felt Piano &amp; Music Box Arrangement</p>
+                                <p class="text-xs sm:text-sm text-parchment/65 mt-0.5">Felt Piano &amp; Music Box Arrangement</p>
                             </div>
-                            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-cream border border-gold/35 font-serif italic text-sm text-burgundy shrink-0">
+                            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-gold/30 font-serif italic text-sm text-goldLight shrink-0">
                                 15 Feb 2027
                             </span>
                         </div>
 
-                        <!-- Synchronized Lyric Display -->
-                        <div class="rounded-2xl bg-gradient-to-r from-cream via-[#FCF3EE] to-cream border border-gold/30 px-4 py-3.5 min-h-[62px] flex items-center justify-center text-center shadow-inner">
-                            <p id="lyric-line-display" class="font-serif italic text-lg sm:text-xl text-burgundy leading-snug">
+                        <!-- Synchronized Lyric Teleprompter -->
+                        <div class="rounded-2xl bg-black/30 border border-gold/25 px-4 py-4 min-h-[72px] flex flex-col items-center justify-center text-center">
+                            <p id="lyric-line-display" class="font-serif italic text-lg sm:text-xl text-blush leading-snug">
                                 Press play to hear a gentle birthday melody for Khushi Ji...
                             </p>
                         </div>
@@ -1730,16 +1657,16 @@
                         <div class="space-y-1.5 pt-0.5">
                             <input id="song-scrubber" type="range" min="0" max="100" value="0" step="0.5"
                                    aria-label="Seek birthday song" class="w-full warm-slider cursor-pointer" />
-                            <div class="flex justify-between text-[11px] text-muted font-medium tabular-nums">
+                            <div class="flex justify-between text-[11px] text-parchment/65 font-medium tabular-nums">
                                 <span id="song-current-time">0:00</span>
                                 <span id="song-total-time">0:18</span>
                             </div>
                         </div>
 
-                        <!-- Play/Pause + Volume Row -->
-                        <div class="pt-2 border-t border-roseSoft/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                        <!-- Controls -->
+                        <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                             <button id="player-play-btn" type="button"
-                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-roseDeep hover:bg-burgundy text-white text-sm font-medium shadow-md transition-all cursor-pointer">
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-goldLight hover:bg-gold text-espresso text-sm font-semibold shadow-md transition-all cursor-pointer">
                                 <svg id="player-icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                     <path d="M8 5v14l11-7z" />
                                 </svg>
@@ -1749,8 +1676,8 @@
                                 <span id="player-play-label">Play Song</span>
                             </button>
 
-                            <div class="flex items-center justify-between sm:justify-end gap-2.5 bg-cream/80 px-3.5 py-2 rounded-full border border-roseSoft/25">
-                                <svg class="w-4 h-4 text-roseDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-between sm:justify-end gap-2.5 bg-white/5 px-3.5 py-2 rounded-full border border-white/10">
+                                <svg class="w-4 h-4 text-goldLight shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
                                 </svg>
                                 <label for="song-volume" class="sr-only">Volume</label>
@@ -1765,35 +1692,53 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 6: KEEPSAKE CARD GENERATOR & FOOTER                          -->
+    <!-- CHAPTER VI: KEEPSAKE CARD MEMENTO & FOOTER                            -->
     <!-- ===================================================================== -->
-    <footer class="py-14 px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center space-y-6">
-            <div class="rounded-[2rem] bg-white/85 border border-roseSoft/35 shadow-soft p-6 sm:p-8">
-                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Digital Memento</span>
-                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
-                    Save a Keepsake Card for <span class="italic text-roseDeep">15 February 2027</span>
-                </h3>
-                <p class="mt-2 text-xs sm:text-sm text-muted max-w-lg mx-auto">
-                    Download a high-resolution birthday keepsake card (`1080×1350` PNG) celebrating Khushi Ji’s twentieth birthday.
-                </p>
-                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                    <button id="download-keepsake-btn" type="button"
-                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso hover:bg-burgundy text-cream text-xs sm:text-sm font-medium shadow-md transition-all cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                        </svg>
-                        <span>Download Keepsake Card</span>
-                    </button>
+    <footer class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <div class="rounded-[2.25rem] bg-white/90 border border-gold/40 shadow-card p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Miniature Visual Preview of Keepsake Print -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="w-48 sm:w-52 aspect-[4/5] rounded-2xl bg-gradient-to-br from-[#FFFDFB] via-[#FDF4F6] to-[#F7E7EC] border-2 border-gold p-3.5 shadow-soft flex flex-col items-center justify-center text-center relative">
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-1.5 rounded-xl border border-gold/40"></div>
+                        <div class="w-10 h-10 rounded-full bg-white border border-gold flex items-center justify-center font-serif italic font-semibold text-burgundy text-sm mb-2">
+                            KJ
+                        </div>
+                        <span class="text-[8px] uppercase tracking-[0.2em] text-roseDeep font-semibold">15 Feb 2027</span>
+                        <p class="font-serif text-base font-semibold text-espresso mt-1 leading-tight">Happy 20th Birthday,</p>
+                        <p class="font-serif italic text-lg text-roseDeep leading-tight">Khushi Ji</p>
+                        <span class="w-10 h-px bg-roseSoft my-2"></span>
+                        <p class="text-[9px] text-muted leading-snug px-2">For Khushi Jakhwal • Born 15 February 2007</p>
+                    </div>
+                </div>
 
-                    <button id="toggle-birthday-preview-btn" type="button"
-                            class="px-4 py-2.5 rounded-full bg-cream hover:bg-blush/25 text-muted hover:text-burgundy border border-roseSoft/30 text-xs font-medium transition-all cursor-pointer">
-                        Preview Birthday State
-                    </button>
+                <!-- Download Controls -->
+                <div class="md:col-span-7 text-center md:text-left space-y-4">
+                    <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Digital Memento</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
+                        Save a Keepsake Card for <span class="italic text-roseDeep font-normal">15 February 2027</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        Download a high-resolution birthday keepsake card (<code class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-parchmentDeep text-burgundy">1080×1350</code> PNG) celebrating Khushi Ji’s twentieth milestone.
+                    </p>
+                    <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button id="download-keepsake-btn" type="button"
+                                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso hover:bg-burgundy text-parchment text-xs sm:text-sm font-medium shadow-md transition-all cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <span>Download Keepsake Card</span>
+                        </button>
+
+                        <button id="toggle-birthday-preview-btn" type="button"
+                                class="px-4 py-2.5 rounded-full bg-parchment hover:bg-blush/30 text-muted hover:text-burgundy border border-gold/35 text-xs font-medium transition-all cursor-pointer">
+                            Preview Birthday State
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <p class="text-xs text-muted">
+            <p class="text-center text-xs text-muted">
                 Crafted with care for <strong class="font-medium text-espresso">Khushi Jakhwal (Khushi Ji)</strong> • Born 15 February 2007 • Turning 20 on 15 February 2027.
             </p>
         </div>
@@ -1834,7 +1779,7 @@
             function initPetals() {
                 const container = document.getElementById('petals-container');
                 if (!container) return;
-                const petalColors = ['#F4C7D0', '#E598AA', '#FADCE2', '#E7CFA3'];
+                const petalColors = ['#F4CBD5', '#E295A9', '#FADCE2', '#E8CFA2'];
                 const count = window.innerWidth < 640 ? 9 : 16;
 
                 for (let i = 0; i < count; i++) {
@@ -1911,7 +1856,7 @@
 
             function triggerConfetti(burstCount = 75) {
                 if (!confettiCtx) return;
-                const palette = ['#E598AA', '#B55D76', '#C59B5F', '#F4C7D0', '#6E8574', '#FFE4A3'];
+                const palette = ['#E295A9', '#B14E69', '#C49A5B', '#F4CBD5', '#637C6A', '#E8CFA2'];
                 const cx = window.innerWidth * 0.5;
                 const cy = window.innerHeight * 0.42;
 
@@ -2003,7 +1948,7 @@
                         blowBtn.textContent = 'Blow Out the Candle';
                     }
                     if (cutBtn) cutBtn.disabled = true;
-                    if (stageDot) stageDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                    if (stageDot) stageDot.className = 'w-2 h-2 rounded-full bg-amber-400';
                     if (stageLabel) stageLabel.textContent = 'Stage 1 of 3 • Candle Lit';
                     if (instructionText) instructionText.textContent = 'Step 1: Blow out the “20” candle, take a quiet wish, and then slice a piece for yourself.';
                     if (caption) caption.textContent = 'Tap “Blow Out the Candle” or click the flame to begin your birthday wish.';
@@ -2025,7 +1970,7 @@
                         blowBtn.textContent = 'Candle Blown Out';
                     }
                     if (cutBtn) cutBtn.disabled = false;
-                    if (stageDot) stageDot.className = 'w-2 h-2 rounded-full bg-gold';
+                    if (stageDot) stageDot.className = 'w-2 h-2 rounded-full bg-goldLight';
                     if (stageLabel) stageLabel.textContent = 'Stage 2 of 3 • Ready to Cut';
                     if (instructionText) instructionText.textContent = 'Step 2: Tap “Cut a Slice” or swipe/tap across the cake to serve your slice.';
                     if (caption) caption.textContent = 'Your wish is set—slice a piece of cake whenever you’re ready.';
@@ -2101,7 +2046,6 @@
                 document.getElementById('cake-knife-guide')?.addEventListener('click', performCutCake);
                 document.getElementById('cake-reset-btn')?.addEventListener('click', resetCake);
 
-                // Touch & pointer swipe support on the cake SVG when ready to cut
                 const cakeSvg = document.getElementById('birthday-cake-svg');
                 let touchStartX = null;
                 let touchStartY = null;
@@ -2165,8 +2109,8 @@
                 document.querySelectorAll('.flower-pill').forEach(btn => {
                     const active = btn.getAttribute('data-flower-btn') === key;
                     btn.className = active
-                        ? 'flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-roseDeep text-white transition-all cursor-pointer'
-                        : 'flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-muted hover:text-burgundy border border-roseSoft/30 transition-all cursor-pointer';
+                        ? 'flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-espresso text-parchment transition-all cursor-pointer'
+                        : 'flower-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-parchment text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer';
                 });
             }
 
@@ -2254,6 +2198,7 @@
             ];
 
             let currentWishFilter = 'all';
+            let allNotesRevealed = false;
 
             function renderWishes() {
                 const grid = document.getElementById('wishes-grid');
@@ -2267,20 +2212,20 @@
                 filtered.forEach(wish => {
                     const card = document.createElement('button');
                     card.type = 'button';
-                    card.className = 'text-left rounded-2xl bg-white/90 hover:bg-white border border-roseSoft/30 shadow-soft p-5 transition-all cursor-pointer flex flex-col justify-between';
-                    card.setAttribute('aria-expanded', 'false');
+                    card.className = 'group text-left rounded-2xl bg-white/90 hover:bg-white border border-gold/30 hover:border-roseSoft/70 shadow-soft hover:-translate-y-0.5 p-5 transition-all cursor-pointer flex flex-col justify-between';
+                    card.setAttribute('aria-expanded', String(allNotesRevealed));
 
                     card.innerHTML = `
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="font-serif italic text-lg text-roseDeep font-semibold">#${String(wish.id).padStart(2, '0')}</span>
-                                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream text-muted border border-roseSoft/25">${wish.label}</span>
+                                <span class="font-serif italic text-xl text-roseDeep font-semibold">#${String(wish.id).padStart(2, '0')}</span>
+                                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-parchment text-muted border border-gold/30">${wish.label}</span>
                             </div>
                             <p class="font-serif text-lg sm:text-xl text-espresso leading-snug">${wish.text}</p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-roseSoft/20">
-                            <p class="wish-note hidden text-xs text-burgundy italic mb-1.5">“${wish.note}”</p>
-                            <span class="wish-toggle-hint text-[11px] text-muted font-medium">Tap for keepsake note</span>
+                        <div class="mt-4 pt-3 border-t border-gold/20">
+                            <p class="wish-note ${allNotesRevealed ? '' : 'hidden'} text-xs text-burgundy italic mb-1.5">“${wish.note}”</p>
+                            <span class="wish-toggle-hint text-[11px] text-muted group-hover:text-roseDeep font-medium transition-colors">${allNotesRevealed ? 'Hide keepsake note' : 'Tap for keepsake note'}</span>
                         </div>
                     `;
 
@@ -2306,16 +2251,22 @@
                         document.querySelectorAll('.wish-filter-btn').forEach(b => {
                             const active = b.getAttribute('data-wish-filter') === currentWishFilter;
                             b.className = active
-                                ? 'wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-roseDeep text-white shadow-sm transition-all cursor-pointer'
-                                : 'wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-roseSoft/35 transition-all cursor-pointer';
+                                ? 'wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-espresso text-parchment shadow-sm transition-all cursor-pointer'
+                                : 'wish-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush/25 text-muted hover:text-burgundy border border-gold/35 transition-all cursor-pointer';
                         });
                         renderWishes();
                     });
                 });
+
+                document.getElementById('reveal-all-notes-btn')?.addEventListener('click', (e) => {
+                    allNotesRevealed = !allNotesRevealed;
+                    e.currentTarget.textContent = allNotesRevealed ? 'Hide All Notes' : 'Reveal All Notes';
+                    renderWishes();
+                });
             }
 
             // -----------------------------------------------------------------
-            // Self-Check Verification Runner (for Desktop & Mobile Inspection)
+            // Self-Check Verification Runner
             // -----------------------------------------------------------------
             function runWebsiteSelfTest() {
                 const checks = [];
@@ -2325,7 +2276,6 @@
 
                 suppressToasts = true;
                 try {
-                    // 1. Core sections & navigation targets
                     const sectionIds = ['top', 'cake-section', 'flowers-section', 'letter-section', 'wishes-section', 'song-section'];
                     assert(
                         'All main sections present',
@@ -2333,7 +2283,6 @@
                         sectionIds.join(', ')
                     );
 
-                    // 2. Countdown & post-birthday toggle state
                     const previewBtn = document.getElementById('toggle-birthday-preview-btn');
                     const celebrationView = document.getElementById('birthday-celebration-view');
                     const countdownView = document.getElementById('countdown-view');
@@ -2345,7 +2294,6 @@
                         assert('Countdown & birthday celebration toggle', shownAfterToggle && restoredAfterToggle);
                     }
 
-                    // 3. Flower bouquet interactive meanings
                     const rosePill = document.querySelector('[data-flower-btn="rose"]');
                     const peonyPill = document.querySelector('[data-flower-btn="peony"]');
                     if (rosePill && peonyPill) {
@@ -2355,7 +2303,6 @@
                         assert('Digital bouquet flower selection', roseSelected);
                     }
 
-                    // 4. Wax-sealed letter open/close toggle
                     const letterBtn = document.getElementById('toggle-letter-btn');
                     const letterPanel = document.getElementById('letter-unfold-panel');
                     if (letterBtn && letterPanel) {
@@ -2366,14 +2313,12 @@
                         assert('Wax-sealed letter open/close state', opened && closed);
                     }
 
-                    // 5. Wishes filter & count (20 total wishes)
                     const allCount = document.querySelectorAll('#wishes-grid > button').length;
                     document.querySelector('[data-wish-filter="joy"]')?.click();
                     const joyCount = document.querySelectorAll('#wishes-grid > button').length;
                     document.querySelector('[data-wish-filter="all"]')?.click();
                     assert('20 wishes rendered & filterable', allCount === 20 && joyCount > 0 && joyCount < 20, `all=${allCount}, joy=${joyCount}`);
 
-                    // 6. Audio scrubber seek sync
                     const scrubber = document.getElementById('song-scrubber');
                     const currentTimeEl = document.getElementById('song-current-time');
                     if (scrubber && currentTimeEl) {
@@ -2385,7 +2330,6 @@
                         assert('Audio scrubber seek & time formatting', synced);
                     }
 
-                    // 7. Mobile horizontal overflow safety check
                     const noHorizontalOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
                     assert('No horizontal page overflow', noHorizontalOverflow, `scrollWidth=${document.documentElement.scrollWidth}, innerWidth=${window.innerWidth}`);
                 } finally {
@@ -2408,9 +2352,8 @@
             // Unified Web Audio Engine ("Happy Birthday, Dear Khushi Ji")
             // -----------------------------------------------------------------
             const AudioEngine = (function () {
-                const TOTAL_DURATION = 18.0; // seconds
+                const TOTAL_DURATION = 18.0;
                 const DEFAULT_LYRIC = 'Press play to hear a gentle birthday melody for Khushi Ji...';
-                // [startTime, melodyFreq, chordFreqs, lyric]
                 const NOTES = [
                     { t: 0.2,  f: 261.63, d: 0.45, chords: [130.81, 196.00], lyric: 'Happy birthday to you...' },
                     { t: 0.75, f: 261.63, d: 0.45, chords: null,             lyric: 'Happy birthday to you...' },
@@ -2438,7 +2381,7 @@
                 let ctx = null;
                 let masterGain = null;
                 let isPlaying = false;
-                let playhead = 0; // current position in seconds [0, TOTAL_DURATION]
+                let playhead = 0;
                 let lastTickTime = null;
                 let rafId = null;
                 let triggeredIndices = new Set();
@@ -2507,14 +2450,19 @@
                     const pauseBtnIcon = document.getElementById('player-icon-pause');
                     const playBtnLabel = document.getElementById('player-play-label');
 
+                    const navAudioDot = document.getElementById('nav-audio-dot');
+                    const navAudioLabel = document.getElementById('nav-audio-label');
+
                     if (isPlaying) {
                         vinyl?.classList.add('vinyl-spinning');
                         tonearm?.classList.add('is-playing');
-                        if (statusDot) statusDot.className = 'w-1.5 h-1.5 rounded-full bg-roseDeep animate-pulse';
+                        if (statusDot) statusDot.className = 'w-1.5 h-1.5 rounded-full bg-blush animate-pulse';
                         if (statusText) statusText.textContent = 'Now Spinning • 33⅓ RPM';
                         playBtnIcon?.classList.add('hidden');
                         pauseBtnIcon?.classList.remove('hidden');
                         if (playBtnLabel) playBtnLabel.textContent = 'Pause Song';
+                        if (navAudioDot) navAudioDot.className = 'w-1.5 h-1.5 rounded-full bg-blush animate-pulse';
+                        if (navAudioLabel) navAudioLabel.textContent = 'Pause';
                     } else {
                         vinyl?.classList.remove('vinyl-spinning');
                         tonearm?.classList.remove('is-playing');
@@ -2523,6 +2471,8 @@
                         playBtnIcon?.classList.remove('hidden');
                         pauseBtnIcon?.classList.add('hidden');
                         if (playBtnLabel) playBtnLabel.textContent = 'Play Song';
+                        if (navAudioDot) navAudioDot.className = 'w-1.5 h-1.5 rounded-full bg-goldLight';
+                        if (navAudioLabel) navAudioLabel.textContent = 'Play';
                     }
 
                     if (scrubber) {
@@ -2620,6 +2570,7 @@
 
             function initAudioControls() {
                 document.getElementById('player-play-btn')?.addEventListener('click', () => AudioEngine.toggle());
+                document.getElementById('nav-audio-toggle')?.addEventListener('click', () => AudioEngine.toggle());
                 document.getElementById('song-scrubber')?.addEventListener('input', (e) => {
                     AudioEngine.seekPercent(e.target.value);
                 });
@@ -2639,7 +2590,6 @@
                 const ctx = canvas.getContext('2d');
                 if (!ctx) return;
 
-                // Soft Cream & Blush Gradient Background
                 const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
                 bgGrad.addColorStop(0, '#FFFDFB');
                 bgGrad.addColorStop(0.55, '#FDF4F6');
@@ -2647,69 +2597,62 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, 1080, 1350);
 
-                // Outer & Inner Gold Border
-                ctx.strokeStyle = '#C59B5F';
+                ctx.strokeStyle = '#C49A5B';
                 ctx.lineWidth = 4;
                 ctx.strokeRect(54, 54, 972, 1242);
 
-                ctx.strokeStyle = 'rgba(197, 155, 95, 0.4)';
+                ctx.strokeStyle = 'rgba(196, 154, 91, 0.4)';
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(72, 72, 936, 1206);
 
-                // Monogram Crest Circle
                 ctx.beginPath();
                 ctx.arc(540, 290, 82, 0, Math.PI * 2);
                 ctx.fillStyle = '#FFFDFB';
                 ctx.fill();
                 ctx.lineWidth = 3;
-                ctx.strokeStyle = '#C59B5F';
+                ctx.strokeStyle = '#C49A5B';
                 ctx.stroke();
 
-                ctx.fillStyle = '#6E2B42';
-                ctx.font = 'italic 600 58px "Playfair Display", Georgia, serif';
+                ctx.fillStyle = '#68243A';
+                ctx.font = 'italic 600 58px "Cormorant Garamond", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText('KJ', 540, 294);
 
-                // Header Label
-                ctx.fillStyle = '#B55D76';
-                ctx.font = '600 21px "DM Sans", sans-serif';
+                ctx.fillStyle = '#B14E69';
+                ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
                 ctx.fillText('15 FEBRUARY 2027 • TURNING TWENTY', 540, 445);
 
-                // Main Title
-                ctx.fillStyle = '#2E1E24';
-                ctx.font = '600 70px "Playfair Display", Georgia, serif';
+                ctx.fillStyle = '#241419';
+                ctx.font = '600 72px "Cormorant Garamond", Georgia, serif';
                 ctx.fillText('Happy 20th Birthday,', 540, 545);
 
-                ctx.fillStyle = '#B55D76';
-                ctx.font = 'italic 82px "Playfair Display", Georgia, serif';
+                ctx.fillStyle = '#B14E69';
+                ctx.font = 'italic 84px "Cormorant Garamond", Georgia, serif';
                 ctx.fillText('Khushi Ji', 540, 640);
 
-                // Divider Rule
-                ctx.strokeStyle = '#E598AA';
+                ctx.strokeStyle = '#E295A9';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.moveTo(390, 710);
                 ctx.lineTo(690, 710);
                 ctx.stroke();
 
-                // Dedicated Message
                 ctx.fillStyle = '#4A353D';
-                ctx.font = 'italic 34px "Playfair Display", Georgia, serif';
+                ctx.font = 'italic 36px "Cormorant Garamond", Georgia, serif';
                 ctx.fillText('For Khushi Jakhwal • Born 15 February 2007', 540, 785);
 
                 ctx.fillStyle = '#6E565E';
-                ctx.font = '400 26px "DM Sans", sans-serif';
+                ctx.font = '400 25px "Plus Jakarta Sans", sans-serif';
                 ctx.fillText('May your twentieth year bring gentle mornings,', 540, 865);
                 ctx.fillText('warm laughter, and every happiness you deserve.', 540, 912);
 
-                // Signature
-                ctx.fillStyle = '#6E2B42';
-                ctx.font = 'italic 500 38px "Playfair Display", Georgia, serif';
+                ctx.fillStyle = '#68243A';
+                ctx.font = 'italic 500 40px "Cormorant Garamond", Georgia, serif';
                 ctx.fillText('Warmly, always cheering for you', 540, 1085);
 
                 ctx.fillStyle = '#8C737B';
-                ctx.font = '400 20px "DM Sans", sans-serif';
+                ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
                 ctx.fillText('A 20th Birthday Keepsake', 540, 1185);
 
                 try {
@@ -2752,7 +2695,6 @@
                     showToast(previewBirthdayMode ? 'Showing 15 Feb 2027 birthday banner.' : 'Showing live countdown.');
                 });
 
-                // Run verification suite cleanly after initial setup
                 runWebsiteSelfTest();
             });
         })();
