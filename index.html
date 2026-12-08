@@ -20,7 +20,6 @@
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
                         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-                        script: ['"Playfair Display"', 'Georgia', 'serif'],
                     },
                     colors: {
                         cream: '#FDF8F4',
@@ -159,11 +158,11 @@
         }
 
         .flame-core-2 {
-            transform-origin: -27px -8px;
+            transform-origin: -34px -8px;
         }
 
         .flame-core-0 {
-            transform-origin: 27px -8px;
+            transform-origin: 34px -8px;
         }
 
         .flame-halo {
@@ -171,11 +170,11 @@
         }
 
         .flame-halo-2 {
-            transform-origin: -27px -16px;
+            transform-origin: -34px -16px;
         }
 
         .flame-halo-0 {
-            transform-origin: 27px -16px;
+            transform-origin: 34px -16px;
         }
 
         .smoke-wisp {
@@ -263,17 +262,6 @@
 
         .letter-grid-inner {
             overflow: hidden;
-        }
-
-        /* Tactile fine-grain paper texture for keepsake letter */
-        .keepsake-paper {
-            background-color: #FFFDFB;
-            background-image:
-                radial-gradient(rgba(181, 93, 118, 0.045) 1px, transparent 0),
-                radial-gradient(rgba(197, 155, 95, 0.05) 1px, transparent 0),
-                linear-gradient(180deg, rgba(255, 253, 251, 0.96) 0%, rgba(250, 241, 233, 0.98) 100%);
-            background-size: 26px 26px, 38px 38px, 100% 100%;
-            background-position: 0 0, 13px 19px, 0 0;
         }
 
         /* Enhanced stationery texture with delicate cotton fiber & double-frame depth */
@@ -379,6 +367,41 @@
             box-shadow: 0 2px 6px rgba(110, 43, 66, 0.3);
             cursor: pointer;
         }
+
+        /* Accessibility: respect reduced-motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .petal,
+            .flame-core,
+            .flame-halo,
+            .bouquet-sway,
+            .vinyl-spinning,
+            .star-sparkle {
+                animation: none !important;
+            }
+
+            .petal {
+                display: none;
+            }
+
+            .smoke-wisp,
+            .cake-slice-separated,
+            .cake-notch-visible {
+                animation-duration: 0.01ms !important;
+            }
+
+            .tonearm-assembly,
+            .letter-grid,
+            .envelope-flap,
+            .wax-seal-medallion,
+            .letter-paper-reveal {
+                transition-duration: 0.01ms !important;
+                transition-delay: 0ms !important;
+            }
+        }
     </style>
 </head>
 <body class="ambient-bg font-sans text-espresso antialiased selection:bg-blush/60 selection:text-burgundy">
@@ -405,7 +428,7 @@
 
         <div class="relative z-10 max-w-4xl mx-auto text-center">
             <!-- Milestone Pill Badge -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 border border-gold/40 shadow-xs mb-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 border border-gold/40 shadow-sm mb-6">
                 <span class="w-2 h-2 rounded-full bg-roseDeep"></span>
                 <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-burgundy font-semibold">
                     15 February 2007 — 15 February 2027 • Turning Twenty
@@ -468,7 +491,7 @@
                     </svg>
                 </a>
                 <a href="#letter-section"
-                   class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-blush/25 text-burgundy border border-roseSoft/40 text-xs sm:text-sm font-medium shadow-xs transition-all">
+                   class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-blush/25 text-burgundy border border-roseSoft/40 text-xs sm:text-sm font-medium shadow-sm transition-all">
                     <span>Read Keepsake Letter</span>
                 </a>
             </div>
@@ -858,7 +881,9 @@
                         </g>
 
                         <!-- Integrated Gold-Foil "20" Topper & Slim Taper Birthday Candles -->
-                        <g id="candle-20" transform="translate(265, 152)" class="cursor-pointer">
+                        <g id="candle-20" transform="translate(265, 152)"
+                           role="button" tabindex="0" aria-label="Blow out the 20 birthday candles"
+                           class="cursor-pointer focus:outline-none">
                             <!-- Gold-Foil "20" Cake Topper Stem Inserted Naturally Into Frosting -->
                             <line x1="0" y1="-22" x2="0" y2="4" stroke="url(#goldTrimGrad)" stroke-width="2.6" stroke-linecap="round" />
                             <ellipse cx="0" cy="4" rx="5" ry="1.8" fill="#E5D2BF" />
@@ -1110,7 +1135,8 @@
                                 </g>
 
                                 <!-- Baby's Breath (Gypsophila) Airy Panicle Cluster (Clickable) -->
-                                <g data-flower="babysbreath" class="cursor-pointer" filter="url(#petalSoftShadow)">
+                                <g data-flower="babysbreath" role="button" tabindex="0" aria-label="Select Baby's Breath bloom meaning"
+                                   class="cursor-pointer focus:outline-none" filter="url(#petalSoftShadow)">
                                     <g stroke="#7A9480" stroke-width="1.2" fill="none">
                                         <path d="M200 156 L184 114 M200 156 L201 94 M200 156 L218 112 M184 114 L172 100 M218 112 L230 98" />
                                         <path d="M150 178 L134 156 M250 180 L266 158" />
@@ -1138,7 +1164,8 @@
                                 </g>
 
                                 <!-- Cherry Blossom Branch with Notched Petals & Stamens (Clickable) -->
-                                <g data-flower="blossom" transform="translate(114, 190)" class="cursor-pointer" filter="url(#bloomDepthShadow)">
+                                <g data-flower="blossom" role="button" tabindex="0" aria-label="Select Cherry Blossom bloom meaning"
+                                   transform="translate(114, 190)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
                                     <!-- Secondary Blossom Bud -->
                                     <g transform="translate(-22, -20) scale(0.68) rotate(-18)">
                                         <path d="M0 -18 C7 -18, 10 -8, 0 0 C-10 -8, -7 -18, 0 -18 Z" fill="url(#sakuraPetalGrad)" />
@@ -1173,7 +1200,8 @@
                                 </g>
 
                                 <!-- Sculpted White Jasmine Star Blooms (Clickable) -->
-                                <g data-flower="jasmine" transform="translate(284, 192)" class="cursor-pointer" filter="url(#bloomDepthShadow)">
+                                <g data-flower="jasmine" role="button" tabindex="0" aria-label="Select White Jasmine bloom meaning"
+                                   transform="translate(284, 192)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
                                     <!-- Companion Jasmine Bud -->
                                     <g transform="translate(20, -22) scale(0.65) rotate(22)" stroke="#D9C5B2" stroke-width="0.7">
                                         <path d="M0 -24 C8 -15, 8 -5, 0 0 C-8 -5, -8 -15, 0 -24 Z" fill="url(#jasminePetalGrad)" />
@@ -1202,7 +1230,8 @@
                                 </g>
 
                                 <!-- Lush Multi-Layered Blush Peony (Clickable Focal Bloom) -->
-                                <g data-flower="peony" transform="translate(156, 138)" class="cursor-pointer" filter="url(#bloomDepthShadow)">
+                                <g data-flower="peony" role="button" tabindex="0" aria-label="Select Blush Peony bloom meaning"
+                                   transform="translate(156, 138)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
                                     <!-- Outer Ruffled Guard Petals -->
                                     <g stroke="#C66B86" stroke-width="0.65">
                                         <path d="M-38 -6 C-44 -26, -18 -42, 0 -34 C18 -42, 44 -26, 38 -6 C46 14, 28 36, 0 34 C-28 36, -46 14, -38 -6 Z"
@@ -1232,7 +1261,8 @@
                                 </g>
 
                                 <!-- Spiral English Garden Rose (Clickable Focal Bloom) -->
-                                <g data-flower="rose" transform="translate(244, 146)" class="cursor-pointer" filter="url(#bloomDepthShadow)">
+                                <g data-flower="rose" role="button" tabindex="0" aria-label="Select Soft Pink Rose bloom meaning"
+                                   transform="translate(244, 146)" class="cursor-pointer focus:outline-none" filter="url(#bloomDepthShadow)">
                                     <!-- Outer Reflexed Rose Petals -->
                                     <g stroke="#A84764" stroke-width="0.65">
                                         <path d="M0 -34 C18 -34, 34 -20, 32 -2 C36 16, 20 33, 0 32 C-20 33, -36 16, -32 -2 C-34 -20, -18 -34, 0 -34 Z"
@@ -1436,7 +1466,7 @@
                     <!-- Envelope / Seal Header -->
                     <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-5 border-b border-gold/25">
                         <div class="flex items-start gap-3">
-                            <div class="hidden sm:flex w-10 h-10 rounded-xl bg-white/85 border border-gold/40 items-center justify-center text-roseDeep shadow-xs shrink-0 mt-0.5">
+                            <div class="hidden sm:flex w-10 h-10 rounded-xl bg-white/85 border border-gold/40 items-center justify-center text-roseDeep shadow-sm shrink-0 mt-0.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                                 </svg>
@@ -1639,14 +1669,14 @@
                                         <span class="font-serif italic font-semibold text-base sm:text-lg leading-tight text-espresso">KJ</span>
                                         <span class="text-[6px] uppercase tracking-[0.16em] text-muted leading-none">15•02•27</span>
                                         <!-- Center Spindle Hole & Brass Pin -->
-                                        <span class="absolute w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldLight to-gold border border-espresso/40 shadow-xs"></span>
+                                        <span class="absolute w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldLight to-gold border border-espresso/40 shadow-sm"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Pivoting Vintage Tonearm SVG -->
                             <svg id="turntable-tonearm" aria-hidden="true" viewBox="0 0 90 150"
-                                 class="tonearm-assembly pointer-events-none absolute -top-1 -right-1 w-20 h-32 sm:w-22 sm:h-36 overflow-visible">
+                                 class="tonearm-assembly pointer-events-none absolute -top-1 -right-1 w-20 h-32 sm:w-[5.5rem] sm:h-36 overflow-visible">
                                 <!-- Tonearm Gimbal Base -->
                                 <circle cx="22" cy="22" r="14" fill="#E7CFA3" stroke="#9E7740" stroke-width="1.5" />
                                 <circle cx="22" cy="22" r="8" fill="#FFFDFB" stroke="#C59B5F" stroke-width="1.2" />
@@ -1671,7 +1701,7 @@
                     </div>
 
                     <!-- Right: Song Metadata, Synchronized Lyrics, Progress & Controls -->
-                    <div class="md:col-span-7 bg-white/85 rounded-[1.6rem] border border-roseSoft/30 p-5 sm:p-6 shadow-xs space-y-4">
+                    <div class="md:col-span-7 bg-white/85 rounded-[1.6rem] border border-roseSoft/30 p-5 sm:p-6 shadow-sm space-y-4">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-roseDeep font-semibold">
@@ -1780,7 +1810,10 @@
             // Toast Helper (Never uses alert/confirm)
             // -----------------------------------------------------------------
             let toastTimer = null;
+            let suppressToasts = false;
+
             function showToast(message) {
+                if (suppressToasts) return;
                 const banner = document.getElementById('toast-banner');
                 const msgEl = document.getElementById('toast-message');
                 if (!banner || !msgEl) return;
@@ -2054,8 +2087,15 @@
 
             function initCakeInteractions() {
                 document.getElementById('blow-candle-btn')?.addEventListener('click', startBlowCandleSequence);
-                document.getElementById('candle-20')?.addEventListener('click', () => {
+                const candleTrigger = document.getElementById('candle-20');
+                candleTrigger?.addEventListener('click', () => {
                     if (cakeState === 'lit') startBlowCandleSequence();
+                });
+                candleTrigger?.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (cakeState === 'lit') startBlowCandleSequence();
+                    }
                 });
                 document.getElementById('cut-cake-btn')?.addEventListener('click', performCutCake);
                 document.getElementById('cake-knife-guide')?.addEventListener('click', performCutCake);
@@ -2132,9 +2172,15 @@
 
             function initFlowers() {
                 document.querySelectorAll('[data-flower]').forEach(g => {
+                    const key = g.getAttribute('data-flower');
                     g.addEventListener('click', () => {
-                        const key = g.getAttribute('data-flower');
                         selectFlower(key);
+                    });
+                    g.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectFlower(key);
+                        }
                     });
                 });
                 document.querySelectorAll('[data-flower-btn]').forEach(btn => {
@@ -2146,7 +2192,7 @@
             }
 
             // -----------------------------------------------------------------
-            // Wax-Sealed Letter & Optional Polaroid Photo Upload
+            // Wax-Sealed Letter
             // -----------------------------------------------------------------
             let letterOpen = false;
 
@@ -2172,7 +2218,7 @@
                 }
             }
 
-            function initLetterAndPolaroid() {
+            function initLetter() {
                 document.getElementById('toggle-letter-btn')?.addEventListener('click', () => {
                     setLetterState(!letterOpen);
                 });
@@ -2277,69 +2323,74 @@
                     checks.push({ name, passed: Boolean(condition), detail });
                 };
 
-                // 1. Core sections & navigation targets
-                const sectionIds = ['top', 'cake-section', 'flowers-section', 'letter-section', 'wishes-section', 'song-section'];
-                assert(
-                    'All main sections present',
-                    sectionIds.every(id => Boolean(document.getElementById(id))),
-                    sectionIds.join(', ')
-                );
+                suppressToasts = true;
+                try {
+                    // 1. Core sections & navigation targets
+                    const sectionIds = ['top', 'cake-section', 'flowers-section', 'letter-section', 'wishes-section', 'song-section'];
+                    assert(
+                        'All main sections present',
+                        sectionIds.every(id => Boolean(document.getElementById(id))),
+                        sectionIds.join(', ')
+                    );
 
-                // 2. Countdown & post-birthday toggle state
-                const previewBtn = document.getElementById('toggle-birthday-preview-btn');
-                const celebrationView = document.getElementById('birthday-celebration-view');
-                const countdownView = document.getElementById('countdown-view');
-                if (previewBtn && celebrationView && countdownView) {
-                    previewBtn.click();
-                    const shownAfterToggle = !celebrationView.classList.contains('hidden') && countdownView.classList.contains('hidden');
-                    previewBtn.click();
-                    const restoredAfterToggle = countdownView.classList.contains('hidden') === false && celebrationView.classList.contains('hidden');
-                    assert('Countdown & birthday celebration toggle', shownAfterToggle && restoredAfterToggle);
+                    // 2. Countdown & post-birthday toggle state
+                    const previewBtn = document.getElementById('toggle-birthday-preview-btn');
+                    const celebrationView = document.getElementById('birthday-celebration-view');
+                    const countdownView = document.getElementById('countdown-view');
+                    if (previewBtn && celebrationView && countdownView) {
+                        previewBtn.click();
+                        const shownAfterToggle = !celebrationView.classList.contains('hidden') && countdownView.classList.contains('hidden');
+                        previewBtn.click();
+                        const restoredAfterToggle = countdownView.classList.contains('hidden') === false && celebrationView.classList.contains('hidden');
+                        assert('Countdown & birthday celebration toggle', shownAfterToggle && restoredAfterToggle);
+                    }
+
+                    // 3. Flower bouquet interactive meanings
+                    const rosePill = document.querySelector('[data-flower-btn="rose"]');
+                    const peonyPill = document.querySelector('[data-flower-btn="peony"]');
+                    if (rosePill && peonyPill) {
+                        rosePill.click();
+                        const roseSelected = document.getElementById('flower-title')?.textContent?.trim() === 'Soft Pink Rose';
+                        peonyPill.click();
+                        assert('Digital bouquet flower selection', roseSelected);
+                    }
+
+                    // 4. Wax-sealed letter open/close toggle
+                    const letterBtn = document.getElementById('toggle-letter-btn');
+                    const letterPanel = document.getElementById('letter-unfold-panel');
+                    if (letterBtn && letterPanel) {
+                        letterBtn.click();
+                        const opened = letterPanel.classList.contains('is-open') && letterBtn.getAttribute('aria-expanded') === 'true';
+                        letterBtn.click();
+                        const closed = !letterPanel.classList.contains('is-open') && letterBtn.getAttribute('aria-expanded') === 'false';
+                        assert('Wax-sealed letter open/close state', opened && closed);
+                    }
+
+                    // 5. Wishes filter & count (20 total wishes)
+                    const allCount = document.querySelectorAll('#wishes-grid > button').length;
+                    document.querySelector('[data-wish-filter="joy"]')?.click();
+                    const joyCount = document.querySelectorAll('#wishes-grid > button').length;
+                    document.querySelector('[data-wish-filter="all"]')?.click();
+                    assert('20 wishes rendered & filterable', allCount === 20 && joyCount > 0 && joyCount < 20, `all=${allCount}, joy=${joyCount}`);
+
+                    // 6. Audio scrubber seek sync
+                    const scrubber = document.getElementById('song-scrubber');
+                    const currentTimeEl = document.getElementById('song-current-time');
+                    if (scrubber && currentTimeEl) {
+                        scrubber.value = '50';
+                        scrubber.dispatchEvent(new Event('input'));
+                        const synced = currentTimeEl.textContent === '0:09';
+                        scrubber.value = '0';
+                        scrubber.dispatchEvent(new Event('input'));
+                        assert('Audio scrubber seek & time formatting', synced);
+                    }
+
+                    // 7. Mobile horizontal overflow safety check
+                    const noHorizontalOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+                    assert('No horizontal page overflow', noHorizontalOverflow, `scrollWidth=${document.documentElement.scrollWidth}, innerWidth=${window.innerWidth}`);
+                } finally {
+                    suppressToasts = false;
                 }
-
-                // 3. Flower bouquet interactive meanings
-                const rosePill = document.querySelector('[data-flower-btn="rose"]');
-                const peonyPill = document.querySelector('[data-flower-btn="peony"]');
-                if (rosePill && peonyPill) {
-                    rosePill.click();
-                    const roseSelected = document.getElementById('flower-title')?.textContent?.trim() === 'Soft Pink Rose';
-                    peonyPill.click();
-                    assert('Digital bouquet flower selection', roseSelected);
-                }
-
-                // 4. Wax-sealed letter open/close toggle
-                const letterBtn = document.getElementById('toggle-letter-btn');
-                const letterPanel = document.getElementById('letter-unfold-panel');
-                if (letterBtn && letterPanel) {
-                    letterBtn.click();
-                    const opened = letterPanel.classList.contains('is-open') && letterBtn.getAttribute('aria-expanded') === 'true';
-                    letterBtn.click();
-                    const closed = !letterPanel.classList.contains('is-open') && letterBtn.getAttribute('aria-expanded') === 'false';
-                    assert('Wax-sealed letter open/close state', opened && closed);
-                }
-
-                // 5. Wishes filter & count (20 total wishes)
-                const allCount = document.querySelectorAll('#wishes-grid > button').length;
-                document.querySelector('[data-wish-filter="joy"]')?.click();
-                const joyCount = document.querySelectorAll('#wishes-grid > button').length;
-                document.querySelector('[data-wish-filter="all"]')?.click();
-                assert('20 wishes rendered & filterable', allCount === 20 && joyCount > 0 && joyCount < 20, `all=${allCount}, joy=${joyCount}`);
-
-                // 6. Audio scrubber seek sync
-                const scrubber = document.getElementById('song-scrubber');
-                const currentTimeEl = document.getElementById('song-current-time');
-                if (scrubber && currentTimeEl) {
-                    scrubber.value = '50';
-                    scrubber.dispatchEvent(new Event('input'));
-                    const synced = currentTimeEl.textContent === '0:09';
-                    scrubber.value = '0';
-                    scrubber.dispatchEvent(new Event('input'));
-                    assert('Audio scrubber seek & time formatting', synced);
-                }
-
-                // 7. Mobile horizontal overflow safety check
-                const noHorizontalOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
-                assert('No horizontal page overflow', noHorizontalOverflow, `scrollWidth=${document.documentElement.scrollWidth}, innerWidth=${window.innerWidth}`);
 
                 const failed = checks.filter(c => !c.passed);
                 console.info('[Khushi Ji Birthday Site Self-Test]', {
@@ -2358,6 +2409,7 @@
             // -----------------------------------------------------------------
             const AudioEngine = (function () {
                 const TOTAL_DURATION = 18.0; // seconds
+                const DEFAULT_LYRIC = 'Press play to hear a gentle birthday melody for Khushi Ji...';
                 // [startTime, melodyFreq, chordFreqs, lyric]
                 const NOTES = [
                     { t: 0.2,  f: 261.63, d: 0.45, chords: [130.81, 196.00], lyric: 'Happy birthday to you...' },
@@ -2540,11 +2592,19 @@
                     const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
                     playhead = (clamped / 100) * TOTAL_DURATION;
                     triggeredIndices.clear();
+                    let activeLyric = DEFAULT_LYRIC;
                     NOTES.forEach((note, idx) => {
+                        if (note.t <= playhead) {
+                            activeLyric = note.lyric;
+                        }
                         if (note.t < playhead) {
                             triggeredIndices.add(idx);
                         }
                     });
+                    const lyricEl = document.getElementById('lyric-line-display');
+                    if (lyricEl) {
+                        lyricEl.textContent = activeLyric;
+                    }
                     syncPlayerUI();
                 }
 
@@ -2680,7 +2740,7 @@
                 syncCakeUI();
                 initCakeInteractions();
                 initFlowers();
-                initLetterAndPolaroid();
+                initLetter();
                 initWishes();
                 initAudioControls();
 
