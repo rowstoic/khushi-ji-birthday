@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Viewport configuration for responsive layout across mobile, tablet, and desktop -->
+  <!-- Responsive viewport setup for mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday, Khushi Ji</title>
 
-  <!-- Load Tailwind CSS for layout and responsive utilities -->
+  <!-- Load Tailwind CSS for layout and responsive styling -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Load Google Fonts: Cormorant Garamond, DM Sans, and Allura -->
@@ -17,13 +17,12 @@
     rel="stylesheet"
   />
 
-  <!-- Load React 18 & Babel Standalone so JSX runs cleanly in a single HTML file -->
+  <!-- Load React 18 & Babel Standalone so the JSX app runs directly in browsers -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
-    /* Base typography and smooth scrolling */
     html {
       scroll-behavior: smooth;
     }
@@ -36,38 +35,17 @@
       overflow-x: hidden;
     }
 
-    .font-display {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .font-script {
-      font-family: 'Allura', cursive;
-    }
-
-    /* Candle flame flicker */
     @keyframes candleFlicker {
-      0% {
-        transform: scale(0.96, 1.04) rotate(-1.5deg);
-      }
-      50% {
-        transform: scale(1.03, 0.97) rotate(1.8deg);
-      }
-      100% {
-        transform: scale(0.98, 1.06) rotate(-1deg);
-      }
+      0% { transform: scale(0.96, 1.04) rotate(-1.5deg); }
+      50% { transform: scale(1.03, 0.97) rotate(1.8deg); }
+      100% { transform: scale(0.98, 1.06) rotate(-1deg); }
     }
 
-    /* Gentle garden breeze on bouquet */
     @keyframes bouquetBreeze {
-      0%, 100% {
-        transform: rotate(-0.8deg) translateY(0px);
-      }
-      50% {
-        transform: rotate(1.1deg) translateY(-2px);
-      }
+      0%, 100% { transform: rotate(-0.8deg) translateY(0px); }
+      50% { transform: rotate(1.1deg) translateY(-2px); }
     }
 
-    /* Tactile rustle animation when tapping bouquet */
     @keyframes bouquetRustle {
       0% { transform: rotate(0deg) scale(1); }
       25% { transform: rotate(-2.4deg) scale(1.015); }
@@ -76,19 +54,11 @@
       100% { transform: rotate(0deg) scale(1); }
     }
 
-    /* Sunbeam glow shift */
     @keyframes sunbeamShift {
-      0% {
-        transform: translate(0px, 0px) scale(1);
-        opacity: 0.58;
-      }
-      100% {
-        transform: translate(16px, 10px) scale(1.08);
-        opacity: 0.78;
-      }
+      0% { transform: translate(0px, 0px) scale(1); opacity: 0.58; }
+      100% { transform: translate(16px, 10px) scale(1.08); opacity: 0.78; }
     }
 
-    /* Drifting scattered petals */
     @keyframes petalDrift {
       0% {
         opacity: 0.92;
@@ -100,25 +70,9 @@
       }
     }
 
-    /* Medallion rotation while serenade plays */
-    @keyframes medallionSpin {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .animate-fadeIn {
@@ -133,7 +87,7 @@
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     /* =========================================================================
-       INLINE ICON COMPONENTS (Crisp SVG icons with zero external icon issues)
+       INLINE ICON COMPONENTS
        ========================================================================= */
     const IconSparkles = ({ className = 'w-3.5 h-3.5' }) => (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -199,7 +153,7 @@
     );
 
     /* =========================================================================
-       WEB AUDIO SYNTHESIZER (Tactile Foley & Delicate Music-Box Engine)
+       WEB AUDIO FOLEY SYNTHESIZER
        ========================================================================= */
     class TactileAudioEngine {
       constructor() {
@@ -211,16 +165,12 @@
         try {
           if (!this.ctx && typeof window !== 'undefined') {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-              this.ctx = new AudioCtx();
-            }
+            if (AudioCtx) this.ctx = new AudioCtx();
           }
           if (this.ctx && this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
           }
-        } catch {
-          // Ignore environments without Web Audio support
-        }
+        } catch {}
       }
 
       setEnabled(val) {
@@ -261,9 +211,7 @@
           filter.connect(gain);
           gain.connect(this.ctx.destination);
           noise.start(now);
-        } catch {
-          // Ignore Web Audio errors
-        }
+        } catch {}
       }
 
       playSlice() {
@@ -287,9 +235,7 @@
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.44);
-        } catch {
-          // Ignore Web Audio errors
-        }
+        } catch {}
       }
 
       playWaxCrack() {
@@ -312,9 +258,7 @@
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.1);
-        } catch {
-          // Ignore Web Audio errors
-        }
+        } catch {}
       }
 
       playPaperUnfold() {
@@ -348,9 +292,7 @@
           filter.connect(gain);
           gain.connect(this.ctx.destination);
           noise.start(now);
-        } catch {
-          // Ignore Web Audio errors
-        }
+        } catch {}
       }
 
       playMusicBoxPhrase() {
@@ -397,16 +339,14 @@
             osc.stop(now + n.t + n.d + 0.05);
             overtone.stop(now + n.t + n.d + 0.05);
           });
-        } catch {
-          // Ignore Web Audio errors
-        }
+        } catch {}
       }
     }
 
     const soundEngine = new TactileAudioEngine();
 
     /* =========================================================================
-       1. ARTISANAL BIRTHDAY CAKE COMPONENT (`BirthdayCake`)
+       1. ARTISANAL BIRTHDAY CAKE (`BirthdayCake`)
        ========================================================================= */
     function BirthdayCake({ reducedMotion, onCelebrate }) {
       const [litCandles, setLitCandles] = useState([true, true, true, true]);
@@ -456,23 +396,18 @@
         ]);
       }, [candles]);
 
-      const handleBlowSingleCandle = useCallback(
-        (idx, e) => {
-          if (e) e.stopPropagation();
-          setLitCandles((prev) => {
-            if (!prev[idx]) return prev;
-            const next = [...prev];
-            next[idx] = false;
-            soundEngine.playBlowOut(0.75);
-            spawnSmokeForCandles([idx]);
-            if (!next.some(Boolean) && onCelebrate) {
-              onCelebrate('wish');
-            }
-            return next;
-          });
-        },
-        [spawnSmokeForCandles, onCelebrate]
-      );
+      const handleBlowSingleCandle = useCallback((idx, e) => {
+        if (e) e.stopPropagation();
+        setLitCandles((prev) => {
+          if (!prev[idx]) return prev;
+          const next = [...prev];
+          next[idx] = false;
+          soundEngine.playBlowOut(0.75);
+          spawnSmokeForCandles([idx]);
+          if (!next.some(Boolean) && onCelebrate) onCelebrate('wish');
+          return next;
+        });
+      }, [spawnSmokeForCandles, onCelebrate]);
 
       const handleBlowAllCandles = useCallback(() => {
         setLitCandles((prev) => {
@@ -480,7 +415,6 @@
             .map((lit, idx) => (lit ? idx : -1))
             .filter((idx) => idx !== -1);
           if (stillLitIndices.length === 0) return prev;
-
           soundEngine.playBlowOut(1);
           spawnSmokeForCandles(stillLitIndices);
           if (onCelebrate) onCelebrate('wish');
@@ -494,7 +428,6 @@
           setMicListening(false);
           return;
         }
-
         if (!navigator?.mediaDevices?.getUserMedia) return;
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -514,9 +447,7 @@
             analyser.getByteFrequencyData(dataArray);
             let lowBandSum = 0;
             for (let i = 1; i < 14; i++) lowBandSum += dataArray[i];
-            const avgLow = lowBandSum / 13;
-
-            if (avgLow > 138) {
+            if (lowBandSum / 13 > 138) {
               handleBlowAllCandles();
               cleanup();
               return;
@@ -527,9 +458,7 @@
           const cleanup = () => {
             active = false;
             stream.getTracks().forEach((t) => t.stop());
-            if (audioCtx.state !== 'closed') {
-              audioCtx.close().catch(() => {});
-            }
+            if (audioCtx.state !== 'closed') audioCtx.close().catch(() => {});
             micCleanupRef.current = null;
             setMicListening(false);
           };
@@ -541,17 +470,13 @@
         }
       };
 
-      useEffect(() => {
-        return () => {
-          if (micCleanupRef.current) micCleanupRef.current();
-        };
+      useEffect(() => () => {
+        if (micCleanupRef.current) micCleanupRef.current();
       }, []);
 
       const handleCutCake = useCallback(() => {
         if (isCut || isCutting) return;
-        if (anyLit) {
-          handleBlowAllCandles();
-        }
+        if (anyLit) handleBlowAllCandles();
         setIsCutting(true);
         soundEngine.playSlice();
 
@@ -573,7 +498,6 @@
 
       useEffect(() => {
         if (smokeEmitters.length === 0 || !smokeCanvasRef.current) return;
-
         const canvas = smokeCanvasRef.current;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
@@ -602,9 +526,7 @@
               p.age += 1;
               if (p.age < 0) return;
 
-              const curl =
-                Math.sin(p.age * p.wobbleFreq + emitter.phase + idx * 0.14) *
-                p.wobbleAmp;
+              const curl = Math.sin(p.age * p.wobbleFreq + emitter.phase + idx * 0.14) * p.wobbleAmp;
               p.x += p.vx + curl * 0.48 + emitter.drift * 0.22;
               p.y += p.vy;
               p.radius += 0.072;
@@ -620,18 +542,10 @@
               const alpha = (1 - lifeRatio) * 0.32 * globalFade;
 
               if (alpha > 0.005) {
-                const grad = ctx.createRadialGradient(
-                  p.x,
-                  p.y,
-                  0,
-                  p.x,
-                  p.y,
-                  p.radius * 2.15
-                );
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2.15);
                 grad.addColorStop(0, `rgba(247, 244, 240, ${alpha})`);
                 grad.addColorStop(0.55, `rgba(216, 210, 204, ${alpha * 0.5})`);
                 grad.addColorStop(1, 'rgba(216, 210, 204, 0)');
-
                 ctx.fillStyle = grad;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius * 2.15, 0, Math.PI * 2);
@@ -664,7 +578,6 @@
               <button
                 type="button"
                 onClick={handleResetCake}
-                title="Relight candles & restore cake"
                 className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-[#4a1c28]/10 hover:bg-[#4a1c28]/15 border border-[#4a1c28]/15 px-3 py-0.5 text-[10px] tracking-wider text-[#4a1c28] transition-colors"
               >
                 <IconRotateCcw className="w-2.5 h-2.5" />
@@ -678,44 +591,19 @@
               className="pointer-events-none absolute top-5 left-1/2 -translate-x-1/2 w-72 h-60 rounded-full transition-opacity duration-1000"
               style={{
                 opacity: anyLit ? 0.35 + (litCount / 4) * 0.6 : 0,
-                background:
-                  'radial-gradient(circle, rgba(255,216,142,0.52) 0%, rgba(232,144,156,0.18) 50%, rgba(255,178,92,0) 76%)',
+                background: 'radial-gradient(circle, rgba(255,216,142,0.52) 0%, rgba(232,144,156,0.18) 50%, rgba(255,178,92,0) 76%)',
                 filter: 'blur(14px)',
               }}
             />
+            <canvas ref={smokeCanvasRef} width={410} height={345} className="pointer-events-none absolute inset-0 w-full h-full z-30" />
 
-            <canvas
-              ref={smokeCanvasRef}
-              width={410}
-              height={345}
-              className="pointer-events-none absolute inset-0 w-full h-full z-30"
-            />
-
-            <svg
-              viewBox="0 0 410 345"
-              className="w-full h-full overflow-visible drop-shadow-[0_20px_26px_rgba(42,27,16,0.24)]"
-              role="img"
-              aria-label="Artisanal vanilla-rose birthday cake with lit beeswax candles and gilded Khushi Ji plaque"
-            >
+            <svg viewBox="0 0 410 345" className="w-full h-full overflow-visible drop-shadow-[0_20px_26px_rgba(42,27,16,0.24)]" role="img" aria-label="Artisanal birthday cake with lit candles">
               <defs>
-                <filter id="buttercreamTexture" x="-10%" y="-10%" width="120%" height="120%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="14" result="noise" />
-                  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.048 0" in="noise" result="softNoise" />
-                  <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
-                </filter>
-
-                <filter id="spongeCrumb" x="0%" y="0%" width="100%" height="100%">
-                  <feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="4" seed="8" result="crumb" />
-                  <feColorMatrix type="matrix" values="0.82 0 0 0 0.1  0 0.72 0 0 0.08  0 0 0.52 0 0.04  0 0 0 0.18 0" in="crumb" result="warmCrumb" />
-                  <feComposite in="warmCrumb" in2="SourceGraphic" operator="over" />
-                </filter>
-
                 <radialGradient id="topFrostingLight" cx="38%" cy="34%" r="62%">
                   <stop offset="0%" stopColor={anyLit ? '#fffdf6' : '#fdf9f2'} />
                   <stop offset="52%" stopColor="#f4e4d0" />
                   <stop offset="100%" stopColor="#dfc2a3" />
                 </radialGradient>
-
                 <linearGradient id="cakeSideCylinder" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#edd6bc" />
                   <stop offset="22%" stopColor="#fdf4e8" />
@@ -723,46 +611,39 @@
                   <stop offset="84%" stopColor="#cfa783" />
                   <stop offset="100%" stopColor="#b58962" />
                 </linearGradient>
-
                 <linearGradient id="roseOmbre" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#faebe2" stopOpacity="0.1" />
                   <stop offset="58%" stopColor="#e5afa0" stopOpacity="0.45" />
                   <stop offset="100%" stopColor="#c87d69" stopOpacity="0.74" />
                 </linearGradient>
-
                 <linearGradient id="porcelainPlate" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#ffffff" />
                   <stop offset="30%" stopColor="#faf7f3" />
                   <stop offset="68%" stopColor="#e7e1d8" />
                   <stop offset="100%" stopColor="#c7bfb4" />
                 </linearGradient>
-
                 <linearGradient id="porcelainPedestal" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#e8e1d7" />
                   <stop offset="34%" stopColor="#ffffff" />
                   <stop offset="68%" stopColor="#dcd4c9" />
                   <stop offset="100%" stopColor="#b5aca0" />
                 </linearGradient>
-
                 <linearGradient id="silverBlade" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#ffffff" />
                   <stop offset="35%" stopColor="#d8dde2" />
                   <stop offset="68%" stopColor="#949ea8" />
                   <stop offset="100%" stopColor="#eef2f5" />
                 </linearGradient>
-
                 <linearGradient id="walnutHandle" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stopColor="#6e462b" />
                   <stop offset="50%" stopColor="#4a2c18" />
                   <stop offset="100%" stopColor="#2c180b" />
                 </linearGradient>
-
                 <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#fae49c" />
                   <stop offset="48%" stopColor="#d4af37" />
                   <stop offset="100%" stopColor="#a67e19" />
                 </linearGradient>
-
                 <linearGradient id="darkChocolate" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#4b2e20" />
                   <stop offset="50%" stopColor="#331d13" />
@@ -772,70 +653,24 @@
 
               <ellipse cx="218" cy="312" rx="126" ry="18" transform="rotate(5 218 312)" fill="rgba(34, 20, 10, 0.25)" />
               <ellipse cx="204" cy="307" rx="96" ry="13.5" fill="rgba(28, 16, 8, 0.34)" />
-              <ellipse cx="200" cy="305" rx="64" ry="8.5" fill="rgba(22, 12, 6, 0.4)" />
-
-              <path
-                d="M 142 300 C 142 289, 174 284, 182 274 L 185 236 L 215 236 L 218 274 C 226 284, 258 289, 258 300 C 258 306, 142 306, 142 300 Z"
-                fill="url(#porcelainPedestal)"
-              />
-              <ellipse cx="200" cy="258" rx="20" ry="4.5" fill="#ebe6df" stroke="#cfc7bc" strokeWidth="0.8" />
-
+              <path d="M 142 300 C 142 289, 174 284, 182 274 L 185 236 L 215 236 L 218 274 C 226 284, 258 289, 258 300 C 258 306, 142 306, 142 300 Z" fill="url(#porcelainPedestal)" />
               <ellipse cx="200" cy="234" rx="135" ry="30" fill="#cfc7bc" />
               <ellipse cx="200" cy="229" rx="135" ry="29" fill="url(#porcelainPlate)" />
               <ellipse cx="200" cy="228" rx="125" ry="25.5" fill="none" stroke="url(#goldLeaf)" strokeWidth="0.9" opacity="0.7" />
               <ellipse cx="200" cy="224" rx="104" ry="23" fill="rgba(68, 44, 26, 0.28)" />
 
               <g onClick={anyLit ? handleBlowAllCandles : handleCutCake} className="cursor-pointer">
-                <path
-                  d="M 102 104 L 102 215 C 102 233, 298 233, 298 215 L 298 104 Z"
-                  fill="url(#cakeSideCylinder)"
-                  filter="url(#buttercreamTexture)"
-                />
-                <path
-                  d="M 102 152 L 102 215 C 102 233, 298 233, 298 215 L 298 152 Z"
-                  fill="url(#roseOmbre)"
-                />
+                <path d="M 102 104 L 102 215 C 102 233, 298 233, 298 215 L 298 104 Z" fill="url(#cakeSideCylinder)" />
+                <path d="M 102 152 L 102 215 C 102 233, 298 233, 298 215 L 298 152 Z" fill="url(#roseOmbre)" />
                 <path d="M 103 136 Q 200 153 297 136" fill="none" stroke="rgba(255,255,255,0.48)" strokeWidth="1.5" />
                 <path d="M 103 172 Q 200 189 297 172" fill="none" stroke="rgba(182, 138, 104, 0.24)" strokeWidth="1.6" />
-                <path d="M 103 196 Q 200 213 297 196" fill="none" stroke="rgba(255,255,255,0.36)" strokeWidth="1.2" />
-
-                <polygon points="128,154 136,150 139,158 130,161" fill="url(#goldLeaf)" opacity="0.9" />
-                <polygon points="142,174 148,171 150,178 143,180" fill="url(#goldLeaf)" opacity="0.84" />
-                <polygon points="252,144 260,140 262,148 254,150" fill="url(#goldLeaf)" opacity="0.88" />
-                <polygon points="266,182 272,179 273,186 267,188" fill="url(#goldLeaf)" opacity="0.82" />
 
                 <g transform="translate(196, 178)">
-                  <rect x="-41" y="-12" width="82" height="24" rx="12" fill="rgba(48, 24, 12, 0.28)" />
-                  <rect
-                    x="-41"
-                    y="-14"
-                    width="82"
-                    height="24"
-                    rx="12"
-                    fill="url(#darkChocolate)"
-                    stroke="url(#goldLeaf)"
-                    strokeWidth="1.1"
-                  />
-                  <text
-                    x="0"
-                    y="-3"
-                    textAnchor="middle"
-                    fill="#fae5a5"
-                    fontSize="6.4"
-                    letterSpacing="1.3"
-                    fontFamily="'Cormorant Garamond', Georgia, serif"
-                  >
+                  <rect x="-41" y="-14" width="82" height="24" rx="12" fill="url(#darkChocolate)" stroke="url(#goldLeaf)" strokeWidth="1.1" />
+                  <text x="0" y="-3" textAnchor="middle" fill="#fae5a5" fontSize="6.4" letterSpacing="1.3" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     HAPPY BIRTHDAY
                   </text>
-                  <text
-                    x="0"
-                    y="7.4"
-                    textAnchor="middle"
-                    fill="#fff6dc"
-                    fontSize="12.5"
-                    fontFamily="'Allura', cursive"
-                    fontWeight="400"
-                  >
+                  <text x="0" y="7.4" textAnchor="middle" fill="#fff6dc" fontSize="12.5" style={{ fontFamily: "'Allura', cursive" }}>
                     Khushi Ji
                   </text>
                 </g>
@@ -845,140 +680,33 @@
                   const angle = Math.PI * (0.06 + t * 0.88);
                   const px = 200 + Math.cos(angle) * 97;
                   const py = 214 + Math.sin(angle) * 16;
-                  return (
-                    <g key={idx}>
-                      <circle cx={px} cy={py + 1.5} r="4.8" fill="rgba(148,108,82,0.26)" />
-                      <circle cx={px} cy={py} r="4.6" fill="#fbf3e8" />
-                      <circle cx={px - 1.2} cy={py - 1.3} r="1.5" fill="#ffffff" />
-                    </g>
-                  );
+                  return <circle key={idx} cx={px} cy={py} r="4.6" fill="#fbf3e8" />;
                 })}
 
-                <ellipse
-                  cx="200"
-                  cy="104"
-                  rx="98"
-                  ry="24"
-                  fill="url(#topFrostingLight)"
-                  filter="url(#buttercreamTexture)"
-                />
-                <path
-                  d="M 104 103 C 106 87, 148 80, 196 80"
-                  fill="none"
-                  stroke="rgba(255, 253, 248, 0.88)"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <ellipse cx="200" cy="104" rx="97" ry="23.2" fill="none" stroke="rgba(255,255,255,0.52)" strokeWidth="1.1" />
+                <ellipse cx="200" cy="104" rx="98" ry="24" fill="url(#topFrostingLight)" />
 
                 {isCut && (
                   <g>
-                    <path d="M 200 104 L 266 118 L 266 222 L 200 206 Z" fill="#cfa376" filter="url(#spongeCrumb)" />
-                    <path d="M 200 104 L 244 123 L 244 227 L 200 206 Z" fill="#e6be8a" filter="url(#spongeCrumb)" />
+                    <path d="M 200 104 L 266 118 L 266 222 L 200 206 Z" fill="#cfa376" />
+                    <path d="M 200 104 L 244 123 L 244 227 L 200 206 Z" fill="#e6be8a" />
                     <path d="M 200 136 L 244 155 L 244 162 L 200 143 Z" fill="#9e2a3b" />
-                    <path d="M 200 143 L 244 162 L 244 168 L 200 149 Z" fill="#fff8ee" />
                     <path d="M 200 171 L 244 190 L 244 197 L 200 178 Z" fill="#9e2a3b" />
-                    <path d="M 200 178 L 244 197 L 244 203 L 200 184 Z" fill="#fff8ee" />
-
-                    <path d="M 200 104 L 274 116 L 274 218 L 200 206 Z" fill="#c99b68" filter="url(#spongeCrumb)" />
-                    <path d="M 200 136 L 274 148 L 274 155 L 200 143 Z" fill="#7d1e2c" />
-                    <path d="M 200 143 L 274 155 L 274 161 L 200 149 Z" fill="#ede0cf" />
-                    <path d="M 200 171 L 274 183 L 274 190 L 200 178 Z" fill="#7d1e2c" />
-                    <path d="M 200 178 L 274 190 L 274 196 L 200 184 Z" fill="#ede0cf" />
                   </g>
                 )}
 
-                {[
-                  { x: 122, y: 99, scale: 0.92 },
-                  { x: 152, y: 87, scale: 0.85 },
-                  { x: 196, y: 83, scale: 0.85 },
-                  { x: 242, y: 87, scale: 0.88 },
-                  { x: 118, y: 111, scale: 1.0 },
-                  { x: 158, y: 119, scale: 1.05 },
-                  { x: 202, y: 122, scale: 1.08 },
-                ].map((r, i) => (
-                  <g key={i} transform={`translate(${r.x}, ${r.y}) scale(${r.scale})`}>
-                    <ellipse cx="0" cy="3" rx="13" ry="6.5" fill="rgba(166,120,90,0.22)" />
-                    <path d="M -11 0 C -11 -7, 11 -7, 11 0 C 11 5, -11 5, -11 0 Z" fill="#f7e6d6" />
-                    <path d="M -7 -1.5 C -7 -6.5, 7 -6.5, 7 -1.5 C 7 2.5, -7 2.5, -7 -1.5 Z" fill="#fdf6ee" />
-                    <path d="M -3 -3 C -3 -6, 3 -6, 3 -3" fill="none" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" />
-                  </g>
-                ))}
-
-                <g transform="translate(148, 102) rotate(-22)">
-                  <ellipse cx="0" cy="0" rx="8" ry="4" fill="#4f7556" />
-                  <line x1="-6" y1="0" x2="6" y2="0" stroke="#8ab08f" strokeWidth="0.7" />
-                </g>
-
-                <g transform="translate(138, 108)">
-                  <ellipse cx="0" cy="4" rx="7" ry="3.2" fill="rgba(80,15,25,0.28)" />
-                  <circle cx="-3" cy="1" r="3.4" fill="#a81d34" />
-                  <circle cx="3" cy="1" r="3.4" fill="#96162b" />
-                  <circle cx="0" cy="-2.2" r="3.6" fill="#c42742" />
-                  <circle cx="-1" cy="-3" r="1.1" fill="#f2889a" />
-                </g>
-                <g transform="translate(180, 115)">
-                  <ellipse cx="0" cy="4" rx="7.5" ry="3.4" fill="rgba(80,15,25,0.28)" />
-                  <circle cx="-3.2" cy="1" r="3.5" fill="#9e192f" />
-                  <circle cx="3.2" cy="1" r="3.5" fill="#8c1226" />
-                  <circle cx="0" cy="-2.4" r="3.8" fill="#c92a45" />
-                  <circle cx="-1.1" cy="-3.2" r="1.2" fill="#f2889a" />
-                </g>
-                <g transform="translate(170, 96)">
-                  <circle cx="0" cy="0" r="4.2" fill="#2d3b59" />
-                  <circle cx="-1.3" cy="-1.3" r="1.3" fill="#7d94c4" />
-                  <circle cx="6" cy="2" r="3.8" fill="#232f47" />
-                  <circle cx="5" cy="1" r="1.1" fill="#6d83b0" />
-                </g>
-
-                <g transform="translate(226, 97) rotate(-14)">
-                  <ellipse cx="0" cy="6" rx="14" ry="5" fill="rgba(90,45,35,0.24)" />
-                  <ellipse cx="0" cy="2" rx="13" ry="5.5" fill="#d98c84" />
-                  <rect x="-12" y="-1" width="24" height="3" rx="1.5" fill="#f7e5d7" />
-                  <ellipse cx="0" cy="-3.5" rx="13" ry="5.5" fill="#e8a59e" />
-                  <ellipse cx="-3" cy="-5" rx="6" ry="1.8" fill="rgba(255,255,255,0.45)" />
-                </g>
-
                 {candles.map((c, idx) => {
                   const isLit = litCandles[idx];
-                  const recentlyBlown = !isLit && smokeEmitters.some((e) => e.candleIdx === idx);
                   return (
-                    <g
-                      key={c.id}
-                      onClick={(e) => handleBlowSingleCandle(idx, e)}
-                      transform={`translate(${c.x}, ${c.y}) rotate(${c.tilt})`}
-                      className={isLit ? 'cursor-pointer' : 'cursor-default'}
-                    >
+                    <g key={c.id} onClick={(e) => handleBlowSingleCandle(idx, e)} transform={`translate(${c.x}, ${c.y}) rotate(${c.tilt})`} className={isLit ? 'cursor-pointer' : 'cursor-default'}>
                       <rect x="-12" y={-c.h - 24} width="24" height={c.h + 26} fill="transparent" />
-                      <ellipse cx="0" cy="1.5" rx="5.5" ry="2.4" fill="rgba(120,76,48,0.3)" />
                       <rect x="-3.6" y={-c.h} width="7.2" height={c.h} rx="2.5" fill="#faf0dc" />
-                      <rect x="0.5" y={-c.h} width="3.1" height={c.h} rx="1.5" fill="rgba(214, 179, 130, 0.45)" />
-                      <path
-                        d={`M -3.5 ${-c.h * 0.25} L 3.5 ${-c.h * 0.35} M -3.5 ${-c.h * 0.58} L 3.5 ${-c.h * 0.68} M -3.5 ${-c.h * 0.85} L 3.5 ${-c.h * 0.93}`}
-                        stroke="#d9a773"
-                        strokeWidth="1.2"
-                        opacity="0.68"
-                      />
                       <line x1="0" y1={-c.h} x2="0" y2={-c.h - 5.5} stroke="#2b211a" strokeWidth="1.3" strokeLinecap="round" />
-                      {recentlyBlown && (
-                        <circle cx="0" cy={-c.h - 5.5} r="1.8" fill="#ff6a1a" className="animate-ping" />
-                      )}
                       {isLit && (
                         <g transform={`translate(0, ${-c.h - 6})`}>
-                          <g
-                            style={{
-                              transformBox: 'fill-box',
-                              transformOrigin: '50% 100%',
-                              animation: reducedMotion
-                                ? 'none'
-                                : 'candleFlicker 1.65s ease-in-out infinite alternate',
-                              animationDelay: c.delay,
-                            }}
-                          >
+                          <g style={{ transformBox: 'fill-box', transformOrigin: '50% 100%', animation: reducedMotion ? 'none' : 'candleFlicker 1.65s ease-in-out infinite alternate', animationDelay: c.delay }}>
                             <ellipse cx="0" cy="-9" rx="14" ry="18" fill="rgba(255, 196, 86, 0.25)" />
                             <path d="M 0 0 C -5.5 -2, -5.2 -11, 0 -18 C 5.2 -11, 5.5 -2, 0 0 Z" fill="#ff9e2c" />
                             <path d="M 0 -1 C -3 -2.5, -2.8 -8.5, 0 -13.5 C 2.8 -8.5, 3 -2.5, 0 -1 Z" fill="#fff6cc" />
-                            <ellipse cx="0" cy="-1.5" rx="1.8" ry="2.2" fill="#4f86f7" opacity="0.65" />
                           </g>
                         </g>
                       )}
@@ -995,22 +723,12 @@
                   pointerEvents: isCut ? 'auto' : 'none',
                 }}
               >
-                <ellipse cx="338" cy="290" rx="62" ry="15.5" transform="rotate(6 338 290)" fill="rgba(34, 20, 10, 0.25)" />
-                <ellipse cx="328" cy="286" rx="54" ry="13.5" fill="rgba(28, 16, 8, 0.32)" />
                 <ellipse cx="328" cy="284" rx="55" ry="14" fill="url(#porcelainPlate)" />
-                <ellipse cx="328" cy="283" rx="48" ry="11" fill="none" stroke="url(#goldLeaf)" strokeWidth="0.7" opacity="0.65" />
-
                 <g transform="translate(296, 184)">
-                  <ellipse cx="30" cy="96" rx="34" ry="9" fill="rgba(54,32,16,0.28)" />
-                  <path d="M 4 22 L 56 34 L 56 96 L 4 82 Z" fill="#e8c18c" filter="url(#spongeCrumb)" />
+                  <path d="M 4 22 L 56 34 L 56 96 L 4 82 Z" fill="#e8c18c" />
                   <path d="M 4 42 L 56 54 L 56 59 L 4 47 Z" fill="#a62438" />
-                  <path d="M 4 47 L 56 59 L 56 63 L 4 51 Z" fill="#fffaf2" />
                   <path d="M 4 64 L 56 76 L 56 81 L 4 69 Z" fill="#a62438" />
-                  <path d="M 4 69 L 56 81 L 56 85 L 4 73 Z" fill="#fffaf2" />
-                  <path d="M 56 34 C 66 32, 72 28, 74 24 L 74 86 C 72 91, 66 94, 56 96 Z" fill="url(#cakeSideCylinder)" />
                   <path d="M 4 22 L 56 34 C 66 32, 72 28, 74 24 L 24 14 Z" fill="#fbf2e6" />
-                  <ellipse cx="55" cy="25" rx="9" ry="4.5" fill="#f7e6d6" />
-                  <circle cx="42" cy="22" r="3.6" fill="#b8203a" />
                 </g>
               </g>
 
@@ -1027,13 +745,8 @@
                   transition: reducedMotion ? 'none' : 'transform 0.85s cubic-bezier(0.34, 1.36, 0.64, 1)',
                 }}
               >
-                <path d="M 314 252 L 336 296 L 352 332 L 344 335 L 326 298 L 304 256 Z" fill="rgba(34, 21, 12, 0.25)" />
-                <path d="M 310 245 L 334 292 L 316 295 Z" fill="url(#silverBlade)" stroke="#b8c0c8" strokeWidth="0.6" />
-                <line x1="310" y1="245" x2="334" y2="292" stroke="#ffffff" strokeWidth="1.1" />
-                <rect x="323" y="291" width="7" height="6" rx="1.5" transform="rotate(-14 326 294)" fill="#cfd5dc" />
+                <path d="M 310 245 L 334 292 L 316 295 Z" fill="url(#silverBlade)" />
                 <path d="M 325 296 L 331 295 L 343 328 C 344 332, 336 334, 334 330 Z" fill="url(#walnutHandle)" />
-                <circle cx="331" cy="306" r="1.2" fill="#e3c578" />
-                <circle cx="336" cy="320" r="1.2" fill="#e3c578" />
               </g>
             </svg>
           </div>
@@ -1052,7 +765,6 @@
                 <button
                   type="button"
                   onClick={toggleMicBlowDetection}
-                  title="Blow into your microphone to extinguish the candles"
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-medium transition-all ${
                     micListening
                       ? 'bg-[#6e2437] text-[#fff8f0] border-[#c99b56] animate-pulse'
@@ -1085,7 +797,7 @@
     }
 
     /* =========================================================================
-       2. LUSH BOTANICAL FLOWER BOUQUET COMPONENT (`FlowerBouquet`)
+       2. FRESH GARDEN BOUQUET (`FlowerBouquet`)
        ========================================================================= */
     function FlowerBouquet({ reducedMotion }) {
       const [rustling, setRustling] = useState(false);
@@ -1114,103 +826,24 @@
         setTimeout(() => setRustling(false), 950);
       };
 
-      const renderCuppedBloom = ({
-        cx,
-        cy,
-        r,
-        outerGrad,
-        innerGrad,
-        strokeColor,
-        centerType = 'peony',
-        scaleY = 0.9,
-        rotOffset = 0,
-        hasDew = false,
-      }) => {
-        const outerAngles = [0, 48, 97, 146, 194, 243, 292, 334];
-        const midAngles = [24, 84, 145, 206, 267, 326];
-        const innerAngles = [12, 84, 156, 228, 300];
-
-        return (
-          <g transform={`translate(${cx}, ${cy}) scale(1, ${scaleY}) rotate(${rotOffset})`}>
-            <ellipse cx="4" cy={r * 0.24} rx={r * 1.06} ry={r * 0.92} fill="rgba(58, 26, 24, 0.26)" />
-
-            {outerAngles.map((deg, idx) => {
-              const w = r * (0.56 + (idx % 2) * 0.07);
-              const h = r * (0.98 + ((idx + 1) % 3) * 0.04);
-              return (
-                <g key={`o-${idx}`} transform={`rotate(${deg})`}>
-                  <path
-                    d={`M ${-w * 0.72} ${-r * 0.14} C ${-w * 1.05} ${-h * 0.68}, ${-w * 0.42} ${-h * 1.04}, 0 ${-h} C ${w * 0.42} ${-h * 1.04}, ${w * 1.05} ${-h * 0.68}, ${w * 0.72} ${-r * 0.14} C ${w * 0.35} ${r * 0.1}, ${-w * 0.35} ${r * 0.1}, ${-w * 0.72} ${-r * 0.14} Z`}
-                    fill={`url(#${outerGrad})`}
-                    stroke={strokeColor}
-                    strokeWidth="0.65"
-                  />
-                  <path
-                    d={`M ${-w * 0.45} ${-h * 0.86} Q 0 ${-h * 1.01} ${w * 0.45} ${-h * 0.86}`}
-                    fill="none"
-                    stroke="rgba(255, 253, 250, 0.65)"
-                    strokeWidth="0.75"
-                    strokeLinecap="round"
-                  />
-                </g>
-              );
-            })}
-
-            {midAngles.map((deg, idx) => {
-              const w = r * 0.44;
-              const h = r * 0.72;
-              return (
-                <g key={`m-${idx}`} transform={`rotate(${deg})`}>
-                  <path
-                    d={`M ${-w * 0.75} ${-r * 0.08} C ${-w * 1.05} ${-h * 0.65}, ${-w * 0.35} ${-h * 1.02}, 0 ${-h * 0.98} C ${w * 0.35} ${-h * 1.02}, ${w * 1.05} ${-h * 0.65}, ${w * 0.75} ${-r * 0.08} Z`}
-                    fill={`url(#${innerGrad})`}
-                    stroke={strokeColor}
-                    strokeWidth="0.6"
-                  />
-                </g>
-              );
-            })}
-
-            {innerAngles.map((deg, idx) => {
-              const w = r * 0.3;
-              const h = r * 0.46;
-              return (
-                <path
-                  key={`i-${idx}`}
-                  d={`M ${-w * 0.8} 0 C ${-w} ${-h * 0.72}, ${w} ${-h * 0.72}, ${w * 0.8} 0 C ${w * 0.4} ${r * 0.14}, ${-w * 0.4} ${r * 0.14}, ${-w * 0.8} 0 Z`}
-                  transform={`rotate(${deg})`}
-                  fill={`url(#${innerGrad})`}
-                  stroke={strokeColor}
-                  strokeWidth="0.55"
-                />
-              );
-            })}
-
-            {centerType === 'peony' ? (
-              <g>
-                <circle cx="0" cy="0" r={r * 0.21} fill="#b84f4b" />
-                {[[-2.8, -2.2], [2.6, -2.4], [-3.4, 1.8], [3.1, 2.1], [0, -3.5], [0.4, 3.2]].map(([sx, sy], si) => (
-                  <circle key={si} cx={sx * (r / 32)} cy={sy * (r / 32)} r={1.55 * (r / 32)} fill="#fae084" />
-                ))}
-              </g>
-            ) : centerType === 'ranunculus' ? (
-              <g>
-                <circle cx="0" cy="0" r={r * 0.22} fill="#6e2418" />
-                <circle cx="0" cy="0" r={r * 0.13} fill="#9c3825" />
-              </g>
-            ) : (
-              <circle cx="0" cy="0" r={r * 0.18} fill="#cfa074" />
-            )}
-
-            {hasDew && (
-              <g transform={`translate(${-r * 0.42}, ${-r * 0.46})`}>
-                <ellipse cx="0" cy="0" rx="2.1" ry="1.6" fill="rgba(255, 255, 255, 0.55)" />
-                <circle cx="-0.6" cy="-0.5" r="0.85" fill="#ffffff" />
-              </g>
-            )}
-          </g>
-        );
-      };
+      const renderBloom = (cx, cy, r, gradId) => (
+        <g transform={`translate(${cx}, ${cy})`}>
+          {[0, 60, 120, 180, 240, 300].map((deg, idx) => (
+            <ellipse
+              key={idx}
+              cx="0"
+              cy={-r * 0.45}
+              rx={r * 0.45}
+              ry={r * 0.65}
+              transform={`rotate(${deg})`}
+              fill={`url(#${gradId})`}
+              stroke="rgba(145, 78, 72, 0.25)"
+              strokeWidth="0.6"
+            />
+          ))}
+          <circle cx="0" cy="0" r={r * 0.22} fill="#f7e29c" />
+        </g>
+      );
 
       return (
         <div className="relative flex flex-col items-center select-none">
@@ -1221,10 +854,9 @@
           <div
             onClick={handleRustle}
             className="relative w-full max-w-[330px] sm:max-w-[404px] aspect-[390/355] flex items-center justify-center mx-auto cursor-pointer group"
-            title="Tap to gently rustle the bouquet & scatter petals"
           >
             <div
-              className="pointer-events-none absolute -top-6 -left-4 w-64 h-64 rounded-full opacity-65 transition-transform duration-1000 group-hover:scale-105"
+              className="pointer-events-none absolute -top-6 -left-4 w-64 h-64 rounded-full opacity-65"
               style={{
                 background: 'radial-gradient(circle, rgba(255,248,224,0.82) 0%, rgba(255,228,179,0.24) 55%, transparent 75%)',
                 filter: 'blur(12px)',
@@ -1255,136 +887,65 @@
               className="w-full h-full overflow-visible"
               style={{
                 transformOrigin: '195px 312px',
-                animation: reducedMotion
-                  ? 'none'
-                  : rustling
-                  ? 'bouquetRustle 0.9s ease-in-out'
-                  : 'bouquetBreeze 7.5s ease-in-out infinite',
+                animation: reducedMotion ? 'none' : rustling ? 'bouquetRustle 0.9s ease-in-out' : 'bouquetBreeze 7.5s ease-in-out infinite',
               }}
               role="img"
-              aria-label="Freshly wrapped bouquet of garden roses, peonies, ranunculus, and eucalyptus"
+              aria-label="Freshly wrapped bouquet of garden roses and peonies"
             >
               <defs>
-                <radialGradient id="peonyOuter" cx="34%" cy="24%" r="74%">
+                <radialGradient id="peonyGrad" cx="35%" cy="25%" r="72%">
                   <stop offset="0%" stopColor="#fff5f4" />
-                  <stop offset="45%" stopColor="#f5bab3" />
-                  <stop offset="82%" stopColor="#d97b74" />
-                  <stop offset="100%" stopColor="#ad504c" />
+                  <stop offset="50%" stopColor="#f5bab3" />
+                  <stop offset="100%" stopColor="#c96862" />
                 </radialGradient>
-                <radialGradient id="peonyInner" cx="38%" cy="28%" r="68%">
-                  <stop offset="0%" stopColor="#fffbfa" />
-                  <stop offset="54%" stopColor="#f7c5bd" />
-                  <stop offset="100%" stopColor="#bf5e5a" />
-                </radialGradient>
-                <radialGradient id="champagneRose" cx="32%" cy="24%" r="74%">
+                <radialGradient id="roseGrad" cx="35%" cy="25%" r="72%">
                   <stop offset="0%" stopColor="#ffffff" />
-                  <stop offset="44%" stopColor="#fae4cc" />
-                  <stop offset="80%" stopColor="#e2b188" />
-                  <stop offset="100%" stopColor="#b3784c" />
+                  <stop offset="50%" stopColor="#fae4cc" />
+                  <stop offset="100%" stopColor="#cf976b" />
                 </radialGradient>
-                <radialGradient id="champagneInner" cx="36%" cy="28%" r="68%">
+                <linearGradient id="kraftWrap" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#f5e2c8" />
+                  <stop offset="60%" stopColor="#d4b289" />
+                  <stop offset="100%" stopColor="#a68055" />
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#fffdf9" />
-                  <stop offset="52%" stopColor="#f5d5b4" />
-                  <stop offset="100%" stopColor="#c4895c" />
-                </radialGradient>
-                <radialGradient id="coralRanunculus" cx="34%" cy="26%" r="72%">
-                  <stop offset="0%" stopColor="#fff5ec" />
-                  <stop offset="46%" stopColor="#f7aa88" />
-                  <stop offset="82%" stopColor="#d66647" />
-                  <stop offset="100%" stopColor="#96351e" />
-                </radialGradient>
-                <radialGradient id="coralInner" cx="38%" cy="30%" r="68%">
-                  <stop offset="0%" stopColor="#fff8f2" />
-                  <stop offset="52%" stopColor="#f29974" />
-                  <stop offset="100%" stopColor="#a84026" />
-                </radialGradient>
-                <linearGradient id="eucalyptusLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#b9d1bd" />
-                  <stop offset="52%" stopColor="#6f8f76" />
-                  <stop offset="100%" stopColor="#3f5945" />
-                </linearGradient>
-                <linearGradient id="kraftBack" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#e2c5a2" />
-                  <stop offset="52%" stopColor="#ba966d" />
-                  <stop offset="100%" stopColor="#8c6844" />
-                </linearGradient>
-                <linearGradient id="kraftFrontLeft" x1="0%" y1="0%" x2="100%" y2="80%">
-                  <stop offset="0%" stopColor="#f7e4cc" />
-                  <stop offset="62%" stopColor="#d6b58e" />
-                  <stop offset="100%" stopColor="#a88259" />
-                </linearGradient>
-                <linearGradient id="kraftFrontRight" x1="20%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#e6cba9" />
-                  <stop offset="62%" stopColor="#be9970" />
-                  <stop offset="100%" stopColor="#8e6a45" />
-                </linearGradient>
-                <linearGradient id="silkRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fffdf9" />
-                  <stop offset="38%" stopColor="#edd5b6" />
-                  <stop offset="76%" stopColor="#c49d70" />
-                  <stop offset="100%" stopColor="#f4e0c5" />
+                  <stop offset="50%" stopColor="#edd5b6" />
+                  <stop offset="100%" stopColor="#c49d70" />
                 </linearGradient>
               </defs>
 
-              <ellipse cx="228" cy="329" rx="128" ry="17" transform="rotate(7 228 329)" fill="rgba(34, 20, 10, 0.24)" />
-              <ellipse cx="200" cy="323" rx="84" ry="11.5" fill="rgba(26, 15, 8, 0.34)" />
-              <path d="M 80 124 L 195 36 L 310 124 L 240 272 L 150 272 Z" fill="url(#kraftBack)" />
-              <path d="M 94 118 L 146 54 L 195 72 L 244 54 L 296 118 L 236 262 L 154 262 Z" fill="rgba(255, 252, 246, 0.54)" stroke="rgba(255, 255, 255, 0.82)" strokeWidth="1" />
+              <ellipse cx="205" cy="324" rx="108" ry="14" fill="rgba(34, 20, 10, 0.24)" />
+              <path d="M 85 124 L 195 40 L 305 124 L 238 270 L 152 270 Z" fill="#c7a57b" />
 
-              {[
-                { x: 126, y: 150, r: -36 }, { x: 102, y: 118, r: -52 }, { x: 84, y: 88, r: -40 },
-                { x: 264, y: 152, r: 36 }, { x: 288, y: 120, r: 48 }, { x: 306, y: 91, r: 38 },
-              ].map((leaf, i) => (
-                <ellipse
-                  key={`lf-${i}`}
-                  cx={leaf.x}
-                  cy={leaf.y}
-                  rx="12.5"
-                  ry="9"
-                  transform={`rotate(${leaf.r} ${leaf.x} ${leaf.y})`}
-                  fill="url(#eucalyptusLeaf)"
-                />
-              ))}
+              {renderBloom(155, 108, 24, 'roseGrad')}
+              {renderBloom(235, 108, 24, 'peonyGrad')}
+              {renderBloom(120, 148, 25, 'peonyGrad')}
+              {renderBloom(270, 148, 25, 'roseGrad')}
+              {renderBloom(195, 128, 28, 'roseGrad')}
+              {renderBloom(155, 162, 28, 'peonyGrad')}
+              {renderBloom(235, 162, 28, 'roseGrad')}
+              {renderBloom(195, 178, 32, 'peonyGrad')}
 
-              {renderCuppedBloom({ cx: 162, cy: 98, r: 23, outerGrad: 'champagneRose', innerGrad: 'champagneInner', strokeColor: 'rgba(168, 116, 72, 0.34)', centerType: 'rose', rotOffset: -12 })}
-              {renderCuppedBloom({ cx: 228, cy: 98, r: 23, outerGrad: 'peonyOuter', innerGrad: 'peonyInner', strokeColor: 'rgba(168, 82, 78, 0.3)', centerType: 'peony', rotOffset: 16 })}
-              {renderCuppedBloom({ cx: 112, cy: 138, r: 24, outerGrad: 'coralRanunculus', innerGrad: 'coralInner', strokeColor: 'rgba(154, 58, 34, 0.3)', centerType: 'ranunculus', rotOffset: -20 })}
-              {renderCuppedBloom({ cx: 278, cy: 138, r: 24, outerGrad: 'champagneRose', innerGrad: 'champagneInner', strokeColor: 'rgba(168, 116, 72, 0.34)', centerType: 'rose', rotOffset: 22 })}
-              {renderCuppedBloom({ cx: 146, cy: 144, r: 31, outerGrad: 'peonyOuter', innerGrad: 'peonyInner', strokeColor: 'rgba(168, 82, 78, 0.32)', centerType: 'peony', rotOffset: -8, hasDew: true })}
-              {renderCuppedBloom({ cx: 244, cy: 144, r: 30, outerGrad: 'coralRanunculus', innerGrad: 'coralInner', strokeColor: 'rgba(154, 58, 34, 0.32)', centerType: 'ranunculus', rotOffset: 14, hasDew: true })}
-              {renderCuppedBloom({ cx: 195, cy: 116, r: 29, outerGrad: 'champagneRose', innerGrad: 'champagneInner', strokeColor: 'rgba(168, 116, 72, 0.35)', centerType: 'rose', rotOffset: 5, hasDew: true })}
-              {renderCuppedBloom({ cx: 195, cy: 170, r: 34, outerGrad: 'peonyOuter', innerGrad: 'peonyInner', strokeColor: 'rgba(168, 82, 78, 0.32)', centerType: 'peony', scaleY: 0.88, rotOffset: 0, hasDew: true })}
-
-              <g stroke="#5e7858" strokeWidth="4.2" strokeLinecap="round">
-                <line x1="180" y1="260" x2="168" y2="318" />
-                <line x1="195" y1="260" x2="196" y2="324" />
-                <line x1="210" y1="260" x2="222" y2="316" />
-              </g>
-
-              <path d="M 294 160 L 238 272 L 158 272 L 200 198 Z" fill="url(#kraftFrontRight)" />
-              <path d="M 94 154 L 228 272 L 150 272 Z" fill="url(#kraftFrontLeft)" />
-              <line x1="94" y1="154" x2="228" y2="272" stroke="rgba(255, 250, 240, 0.85)" strokeWidth="1.4" />
+              <path d="M 94 154 L 228 272 L 150 272 Z" fill="url(#kraftWrap)" />
+              <path d="M 294 160 L 238 272 L 158 272 L 200 198 Z" fill="#c8a57b" />
 
               <g transform="translate(195, 258)">
-                <path d="M -46 -3 Q 0 6 46 -3 L 43 9 Q 0 18 -43 9 Z" fill="url(#silkRibbon)" />
-                <path d="M -6 6 C -18 28, -34 46, -46 62 L -35 65 C -24 49, -11 30, -1 8 Z" fill="url(#silkRibbon)" />
-                <path d="M 6 6 C 19 28, 36 45, 48 60 L 37 64 C 25 48, 12 29, 1 8 Z" fill="url(#silkRibbon)" />
-                <rect x="-7" y="-4" width="14" height="13" rx="4.5" fill="url(#silkRibbon)" stroke="rgba(168,128,84,0.35)" strokeWidth="0.7" />
-
+                <path d="M -42 -2 Q 0 6 42 -2 L 39 9 Q 0 17 -39 9 Z" fill="url(#ribbonGrad)" />
                 <g
                   onClick={(e) => {
                     e.stopPropagation();
                     setTagFlipped(!tagFlipped);
                     soundEngine.playPaperUnfold();
                   }}
-                  transform="translate(26, 12) rotate(11)"
-                  className="cursor-pointer transition-transform duration-300 hover:rotate-6"
+                  transform="translate(24, 12) rotate(10)"
+                  className="cursor-pointer"
                 >
-                  <rect x="0" y="0" width="68" height="31" rx="3" fill="#fcf8f0" stroke="#dfd3be" strokeWidth="0.9" />
-                  <text x="36" y="14" textAnchor="middle" fill="#5c4028" fontSize="8.8" fontFamily="'Cormorant Garamond', Georgia, serif" fontStyle="italic">
+                  <rect x="0" y="0" width="70" height="30" rx="3" fill="#fcf8f0" stroke="#dfd3be" strokeWidth="0.9" />
+                  <text x="35" y="13.5" textAnchor="middle" fill="#5c4028" fontSize="8.8" fontStyle="italic" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     {tagFlipped ? 'Always blooming,' : 'For Khushi Ji'}
                   </text>
-                  <text x="36" y="24.5" textAnchor="middle" fill="#8c6b4d" fontSize="6.8" fontFamily="'Cormorant Garamond', Georgia, serif">
+                  <text x="35" y="24" textAnchor="middle" fill="#8c6b4d" fontSize="6.8" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     {tagFlipped ? 'with warmth & joy' : 'Tap tag · Freshly picked'}
                   </text>
                 </g>
@@ -1392,22 +953,20 @@
             </svg>
           </div>
 
-          <div className="mt-2 flex items-center justify-center">
-            <button
-              type="button"
-              onClick={handleRustle}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#fffdf9]/80 hover:bg-[#fffdf9] border border-[#c99b56]/40 text-[#4a2c34] px-4 py-2 text-xs font-medium shadow-sm transition-colors"
-            >
-              <IconSparkles className="w-3.5 h-3.5 text-[#9e334c]" />
-              Peonies, Garden Roses &amp; Eucalyptus
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleRustle}
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#fffdf9]/80 hover:bg-[#fffdf9] border border-[#c99b56]/40 text-[#4a2c34] px-4 py-2 text-xs font-medium shadow-sm transition-colors"
+          >
+            <IconSparkles className="w-3.5 h-3.5 text-[#9e334c]" />
+            Peonies, Garden Roses &amp; Eucalyptus
+          </button>
         </div>
       );
     }
 
     /* =========================================================================
-       3. HINGED BOOK-STYLE KEEPSAKE BIRTHDAY CARD (`HandwrittenLetter`)
+       3. KEEPSAKE CARD (`HandwrittenLetter`)
        ========================================================================= */
     function HandwrittenLetter({ reducedMotion, onCelebrate }) {
       const [isOpen, setIsOpen] = useState(false);
@@ -1417,9 +976,7 @@
         const next = !isOpen;
         setIsOpen(next);
         soundEngine.playPaperUnfold();
-        if (next && onCelebrate) {
-          onCelebrate('letter');
-        }
+        if (next && onCelebrate) onCelebrate('letter');
       };
 
       return (
@@ -1452,17 +1009,14 @@
               role="button"
               tabIndex={0}
               aria-expanded={isOpen}
-              aria-label={isOpen ? 'Close birthday card' : 'Open birthday card'}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   handleToggleCard();
                 }
               }}
-              className={`relative w-[228px] sm:w-[286px] cursor-pointer group transition-transform duration-700 ease-out ${
-                isOpen
-                  ? 'translate-x-[34px] sm:translate-x-[78px] rotate-0'
-                  : 'translate-x-0 -rotate-2'
+              className={`relative w-[228px] sm:w-[286px] cursor-pointer group ${
+                isOpen ? 'translate-x-[34px] sm:translate-x-[78px] rotate-0' : 'translate-x-0 -rotate-2'
               }`}
               style={{
                 transformStyle: 'preserve-3d',
@@ -1474,20 +1028,19 @@
                 style={{ background: 'linear-gradient(165deg, #fffefb 0%, #fcf4ec 65%, #f6e7dc 100%)' }}
               >
                 <div className="pointer-events-none absolute inset-2 sm:inset-2.5 rounded-r-xl rounded-l-sm border border-[#c99b56]/35" />
-
                 <div className="relative flex items-center justify-between gap-2 text-[8px] sm:text-[9.5px] tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#8c5a32] font-semibold">
-                  <span className="leading-tight">A Personal Keepsake Note</span>
-                  <IconHeart className="w-3.5 h-3.5 text-[#9e334c] shrink-0" />
+                  <span>A Personal Keepsake Note</span>
+                  <IconHeart className="w-3.5 h-3.5 text-[#9e334c]" />
                 </div>
 
                 <div className="relative text-left text-[#3a2228] space-y-2.5 sm:space-y-3.5">
-                  <p className="font-script text-[25px] sm:text-[32px] leading-tight text-[#5e192b]">
+                  <p className="text-[25px] sm:text-[32px] leading-tight text-[#5e192b]" style={{ fontFamily: "'Allura', cursive" }}>
                     Dearest Khushi Ji,
                   </p>
-                  <p className="text-[12px] sm:text-[13.5px] leading-[1.64] sm:leading-[1.68] text-[#452a31] font-normal">
+                  <p className="text-[12px] sm:text-[13.5px] leading-[1.64] sm:leading-[1.68] text-[#452a31]">
                     On days like today, I love pausing to celebrate the warmth and light you bring into every room. You make ordinary hours feel effortless, and make everyone near you feel truly cared for.
                   </p>
-                  <p className="text-[12px] sm:text-[13.5px] leading-[1.64] sm:leading-[1.68] text-[#452a31] font-normal">
+                  <p className="text-[12px] sm:text-[13.5px] leading-[1.64] sm:leading-[1.68] text-[#452a31]">
                     May your 20th year be gentle, bright, and full of every quiet wish you carry.
                   </p>
                 </div>
@@ -1499,11 +1052,11 @@
                       e.stopPropagation();
                       setExpanded(true);
                     }}
-                    className="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#8c5a32] hover:text-[#5e192b] underline underline-offset-4 shrink-0 font-medium"
+                    className="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#8c5a32] hover:text-[#5e192b] underline underline-offset-4 font-medium"
                   >
                     Full Page
                   </button>
-                  <span className="font-script text-[18px] sm:text-[23px] text-[#5e192b] text-right leading-tight">
+                  <span className="text-[18px] sm:text-[23px] text-[#5e192b] text-right leading-tight" style={{ fontFamily: "'Allura', cursive" }}>
                     With all my warmth
                   </span>
                 </div>
@@ -1530,22 +1083,20 @@
                   <span className="relative mt-1.5 text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-rose-950/75 font-medium">
                     Keepsake Edition
                   </span>
-
                   <div className="relative flex flex-col items-center">
                     <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-rose-800 via-rose-900 to-rose-950 border-2 border-amber-300/85 shadow-md flex items-center justify-center">
-                      <span className="font-display text-2xl sm:text-3xl italic font-semibold text-amber-200">
+                      <span className="text-2xl sm:text-3xl italic font-semibold text-amber-200" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                         K
                       </span>
                     </div>
-                    <p className="font-display mt-3.5 text-xl sm:text-[25px] italic text-rose-950 leading-tight text-center">
+                    <p className="mt-3.5 text-xl sm:text-[25px] italic text-rose-950 leading-tight text-center" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                       For Khushi Ji
                     </p>
                     <p className="mt-1 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-rose-950/70">
                       Happy 20th Birthday
                     </p>
                   </div>
-
-                  <span className="font-display relative mb-1 text-[11px] italic text-rose-950/75">
+                  <span className="relative mb-1 text-[11px] italic text-rose-950/75" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     Tap cover to open
                   </span>
                 </div>
@@ -1559,7 +1110,7 @@
                     background: 'linear-gradient(155deg, #fdf7ef 0%, #f4e6d4 100%)',
                   }}
                 >
-                  <p className="font-display relative my-auto text-base sm:text-[19px] italic text-rose-950 leading-snug px-1">
+                  <p className="relative my-auto text-base sm:text-[19px] italic text-rose-950 leading-snug px-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     “Twenty years of grace, kindness, and quiet magic.”
                   </p>
                   <span className="relative text-[9px] tracking-[0.22em] uppercase text-amber-900/65">
@@ -1584,17 +1135,15 @@
                   type="button"
                   onClick={() => setExpanded(false)}
                   aria-label="Close full-page note"
-                  className="absolute top-4 right-4 rounded-full bg-[#4a1c28]/10 hover:bg-[#4a1c28]/15 p-2 text-[#4a1c28] transition-colors"
+                  className="absolute top-4 right-4 rounded-full bg-[#4a1c28]/10 hover:bg-[#4a1c28]/15 p-2 text-[#4a1c28]"
                 >
                   <IconX className="w-4 h-4" />
                 </button>
-
                 <p className="text-[11px] tracking-[0.24em] uppercase text-[#8c5a32] mb-4 font-semibold">
                   A Personal Keepsake Note
                 </p>
-
                 <div className="space-y-4 text-[#3a2228]">
-                  <p className="font-script text-4xl sm:text-[42px] leading-tight text-[#5e192b]">
+                  <p className="text-4xl sm:text-[42px] leading-tight text-[#5e192b]" style={{ fontFamily: "'Allura', cursive" }}>
                     Dearest Khushi Ji,
                   </p>
                   <p className="text-[15px] sm:text-base leading-[1.78] text-[#452a31]">
@@ -1603,10 +1152,10 @@
                   <p className="text-[15px] sm:text-base leading-[1.78] text-[#452a31]">
                     As you step into your twentieth year, I hope life is gentle with you, brave with you, and overflowing with all the quiet dreams you hold closest to your heart.
                   </p>
-                  <p className="font-display text-2xl sm:text-[26px] italic text-[#5e192b] pt-1">
+                  <p className="text-2xl sm:text-[26px] italic text-[#5e192b] pt-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     Happy Birthday, Khushi Ji.
                   </p>
-                  <p className="font-script pt-1 text-right text-3xl sm:text-[34px] text-[#5e192b]">
+                  <p className="pt-1 text-right text-3xl sm:text-[34px] text-[#5e192b]" style={{ fontFamily: "'Allura', cursive" }}>
                     With all my love &amp; warmest wishes
                   </p>
                 </div>
@@ -1618,7 +1167,7 @@
     }
 
     /* =========================================================================
-       4. WISHES FOR YOUR 20TH YEAR COMPONENT (`WishesFor20thYear`)
+       4. WISHES FOR YOUR 20TH YEAR (`WishesFor20thYear`)
        ========================================================================= */
     function WishesFor20thYear({ onCelebrate }) {
       const [keptIds, setKeptIds] = useState({});
@@ -1676,10 +1225,10 @@
             <div className="mb-2.5 flex items-center justify-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[#6e474f] font-semibold">
               <span>04 · Blessings Ahead</span>
             </div>
-            <h2 id="wishesHeading" className="font-display text-3xl sm:text-5xl font-normal text-[#2e151c] tracking-tight">
+            <h2 id="wishesHeading" className="text-3xl sm:text-5xl font-normal text-[#2e151c] tracking-tight" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
               Wishes for Your <span className="italic text-[#7a2439]">20th Year</span>
             </h2>
-            <p className="font-display mt-3 text-base sm:text-lg text-[#5e3b43] italic">
+            <p className="mt-3 text-base sm:text-lg text-[#5e3b43] italic" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
               Twenty small promises for the decade unfolding before you — tap each keepsake card to keep it close.
             </p>
             {keptCount > 0 && (
@@ -1713,22 +1262,16 @@
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-display text-base italic font-semibold text-[#7a2439]">{w.num}</span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[10px] tracking-[0.14em] uppercase font-medium transition-colors ${
-                        isKept
-                          ? 'bg-[#5e192b] text-[#fff8f0]'
-                          : 'bg-[#5e192b]/10 text-[#6e474f] group-hover:text-[#4a1523]'
-                      }`}
-                    >
+                    <span className="text-base italic font-semibold text-[#7a2439]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+                      {w.num}
+                    </span>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[10px] tracking-[0.14em] uppercase font-medium transition-colors ${isKept ? 'bg-[#5e192b] text-[#fff8f0]' : 'bg-[#5e192b]/8 text-[#6e474f]'}`}>
                       {isKept ? 'Kept Close ✦' : 'Tap to Keep'}
                     </span>
                   </div>
-
-                  <h3 className="font-display text-2xl sm:text-[26px] font-normal text-[#2e151c] mb-2 leading-snug">
+                  <h3 className="text-2xl sm:text-[26px] font-normal text-[#2e151c] mb-2 leading-snug" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     {w.title}
                   </h3>
-
                   <p className="text-sm text-[#54353d] leading-relaxed">{w.body}</p>
                 </article>
               );
@@ -1736,12 +1279,12 @@
           </div>
 
           <div
-            className="relative mt-8 sm:mt-10 rounded-3xl border border-[#c99b56]/45 px-6 py-7 sm:px-10 sm:py-8 text-center shadow-[0_16px_34px_rgba(74,21,35,0.08)] backdrop-blur-md max-w-2xl mx-auto"
+            className="relative mt-8 sm:mt-10 rounded-3xl border border-[#c99b56]/45 px-6 py-7 sm:px-10 sm:py-8 text-center shadow-[0_16px_34px_rgba(74,21,35,0.08)] backdrop-blur-md"
             style={{ background: 'linear-gradient(165deg, rgba(255,254,251,0.92) 0%, rgba(250,238,232,0.9) 100%)' }}
           >
             {!sealedWish ? (
               <form onSubmit={handleSealWish} className="relative max-w-lg mx-auto">
-                <label htmlFor="khushiPersonalWish" className="font-display block text-xl sm:text-2xl italic text-[#2e151c] mb-4">
+                <label htmlFor="khushiPersonalWish" className="block text-xl sm:text-2xl italic text-[#2e151c] mb-4" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                   Seal a secret wish of your own for 20:
                 </label>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -1766,17 +1309,14 @@
             ) : (
               <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3.5 py-1">
                 <p className="text-[#2e151c] leading-snug">
-                  <span className="font-script text-3xl sm:text-[34px] text-[#5e192b]">“{sealedWish}”</span>
-                  <span className="font-display block sm:inline sm:ml-2 text-lg sm:text-xl italic text-[#452a31]">
+                  <span className="text-3xl sm:text-[34px] text-[#5e192b]" style={{ fontFamily: "'Allura', cursive" }}>“{sealedWish}”</span>
+                  <span className="block sm:inline sm:ml-2 text-lg sm:text-xl italic text-[#452a31]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                     — sealed with warmth for your 20th year.
                   </span>
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSealedWish('');
-                    setWishText('');
-                  }}
+                  onClick={() => { setSealedWish(''); setWishText(''); }}
                   className="text-[11px] uppercase tracking-wider text-[#6e474f] hover:text-[#2e151c] underline underline-offset-4 font-medium"
                 >
                   Edit
@@ -1789,7 +1329,7 @@
     }
 
     /* =========================================================================
-       5. CHAPTER V · GENTLE SERENADE COMPONENT (`GentleSerenade`)
+       5. CHAPTER V · GENTLE SERENADE (`GentleSerenade`)
        ========================================================================= */
     function GentleSerenade({ reducedMotion, onSoundEnable }) {
       const [isPlaying, setIsPlaying] = useState(false);
@@ -1802,9 +1342,9 @@
       const fileInputRef = useRef(null);
 
       const candidateSources = useMemo(() => ([
-        './For%20Khushi%20Ji%20(Male%20Vocal%20Cover).wav',
-        '/For%20Khushi%20Ji%20(Male%20Vocal%20Cover).wav',
-        'For%20Khushi%20Ji%20(Male%20Vocal%20Cover).wav',
+        './For%20Khushi%20Ji%20(Male%20Vocal%20Cover).mp3',
+        '/For%20Khushi%20Ji%20(Male%20Vocal%20Cover).mp3',
+        'For%20Khushi%20Ji%20(Male%20Vocal%20Cover).mp3',
       ]), []);
 
       const SONG_SRC = customAudioUrl || candidateSources[sourceIndex] || candidateSources[0];
@@ -1855,27 +1395,22 @@
               audioRef.current.load();
               audioRef.current
                 .play()
-                .then(() => {
-                  setIsPlaying(true);
-                  setAudioError('');
-                })
+                .then(() => { setIsPlaying(true); setAudioError(''); })
                 .catch(() => {
                   setIsPlaying(false);
-                  setAudioError('Unable to play the audio file automatically. Choose your local .wav file below to play it.');
+                  setAudioError('Could not load "For Khushi Ji (Male Vocal Cover).mp3". Make sure it is uploaded next to index.html or select it below.');
                 });
             }, 60);
             return;
           }
-
           setIsPlaying(false);
-          setAudioError('Unable to play the audio file automatically. Choose your local .wav file below to play it.');
+          setAudioError('Could not load "For Khushi Ji (Male Vocal Cover).mp3". Make sure it is uploaded next to index.html or select it below.');
         }
       };
 
       const handleLocalFileChange = async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-
         if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
         const objectUrl = URL.createObjectURL(file);
         setCustomAudioUrl(objectUrl);
@@ -1886,10 +1421,7 @@
         setTimeout(() => {
           if (!audioRef.current) return;
           audioRef.current.load();
-          audioRef.current
-            .play()
-            .then(() => setIsPlaying(true))
-            .catch(() => setIsPlaying(false));
+          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
         }, 50);
       };
 
@@ -1901,9 +1433,7 @@
           el.currentTime = 0;
           setCurrentTime(0);
           const playPromise = el.play();
-          if (playPromise && typeof playPromise.then === 'function') {
-            await playPromise;
-          }
+          if (playPromise && typeof playPromise.then === 'function') await playPromise;
           setIsPlaying(true);
         } catch {
           setIsPlaying(false);
@@ -1920,15 +1450,9 @@
           setDuration(Number.isFinite(el.duration) ? el.duration : 0);
           setAudioError('');
         };
-        const onEnded = () => {
-          setIsPlaying(false);
-          setCurrentTime(0);
-        };
+        const onEnded = () => { setIsPlaying(false); setCurrentTime(0); };
         const onPause = () => setIsPlaying(false);
-        const onPlay = () => {
-          setIsPlaying(true);
-          setAudioError('');
-        };
+        const onPlay = () => { setIsPlaying(true); setAudioError(''); };
         const onAudioError = () => {
           if (!customAudioUrl && sourceIndex < candidateSources.length - 1) {
             setSourceIndex((prev) => prev + 1);
@@ -1954,11 +1478,9 @@
         };
       }, [customAudioUrl, sourceIndex, candidateSources.length]);
 
-      useEffect(() => {
-        return () => {
-          if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
-          if (audioRef.current) audioRef.current.pause();
-        };
+      useEffect(() => () => {
+        if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+        if (audioRef.current) audioRef.current.pause();
       }, [customAudioUrl]);
 
       const handleSeek = (e) => {
@@ -1987,10 +1509,10 @@
             <div className="mb-2.5 flex items-center justify-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[#6e474f] font-semibold">
               <span>Chapter V &bull; Gentle Serenade</span>
             </div>
-            <h2 id="serenadeHeading" className="font-display text-3xl sm:text-5xl font-normal text-[#2e151c] tracking-tight">
+            <h2 id="serenadeHeading" className="text-3xl sm:text-5xl font-normal text-[#2e151c] tracking-tight" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
               A Song for <span className="italic text-[#7a2439]">Khushi Ji</span>
             </h2>
-            <p className="font-display mt-3 text-base sm:text-lg text-[#5e3b43] italic">
+            <p className="mt-3 text-base sm:text-lg text-[#5e3b43] italic" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
               An unhurried birthday serenade dedicated to twenty years of grace and warmth.
             </p>
           </div>
@@ -2012,12 +1534,10 @@
                 <div className="relative w-28 h-28 rounded-full p-[3px] bg-gradient-to-br from-[#fae49c] via-[#c99b56] to-[#8c6229] shadow-[0_12px_24px_rgba(74,21,35,0.24)] flex items-center justify-center">
                   <div
                     className="w-full h-full rounded-full bg-gradient-to-br from-[#75263b] via-[#4e1625] to-[#2c0b14] flex items-center justify-center relative overflow-hidden"
-                    style={{
-                      animation: isPlaying && !reducedMotion ? 'medallionSpin 14s linear infinite' : 'none',
-                    }}
+                    style={{ animation: isPlaying && !reducedMotion ? 'spin 14s linear infinite' : 'none' }}
                   >
                     <div className="absolute inset-1.5 rounded-full border border-dashed border-[#f6d388]/40" />
-                    <span className="font-display relative text-[40px] italic font-medium text-[#fae49c] leading-none pr-0.5">
+                    <span className="relative text-[40px] italic font-medium text-[#fae49c] leading-none pr-0.5" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                       K
                     </span>
                   </div>
@@ -2031,7 +1551,7 @@
               </div>
 
               <div className="relative flex-1 w-full text-center sm:text-left space-y-4">
-                <p className="font-display text-lg sm:text-xl italic text-[#3d1c25] leading-relaxed min-h-[3.5rem] flex items-center justify-center sm:justify-start">
+                <p className="text-lg sm:text-xl italic text-[#3d1c25] leading-relaxed min-h-[3.5rem] flex items-center justify-center sm:justify-start" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                   “{activeVerse.text}”
                 </p>
 
@@ -2055,16 +1575,8 @@
 
                 {audioError && (
                   <div className="space-y-1.5 pt-0.5">
-                    <p role="alert" className="text-xs text-[#7a2439] font-medium">
-                      {audioError}
-                    </p>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="audio/*"
-                      onChange={handleLocalFileChange}
-                      className="hidden"
-                    />
+                    <p role="alert" className="text-xs text-[#7a2439] font-medium">{audioError}</p>
+                    <input ref={fileInputRef} type="file" accept="audio/*" onChange={handleLocalFileChange} className="hidden" />
                     <button
                       type="button"
                       onClick={() => fileInputRef.current && fileInputRef.current.click()}
@@ -2123,15 +1635,11 @@
     }
 
     /* =========================================================================
-       6. MAIN BIRTHDAY KEEPSAKE PAGE (`App`)
+       6. MAIN APPLICATION (`App`)
        ========================================================================= */
     function App() {
       const [reducedMotion, setReducedMotion] = useState(false);
-      const [celebrationCount, setCelebrationCount] = useState({
-        wish: false,
-        slice: false,
-        letter: false,
-      });
+      const [celebrationCount, setCelebrationCount] = useState({ wish: false, slice: false, letter: false });
       const [toast, setToast] = useState(null);
 
       useEffect(() => {
@@ -2147,9 +1655,7 @@
         return () => mq.removeListener(handler);
       }, []);
 
-      const showToast = useCallback((msg) => {
-        setToast(msg);
-      }, []);
+      const showToast = useCallback((msg) => setToast(msg), []);
 
       useEffect(() => {
         if (!toast) return;
@@ -2157,22 +1663,12 @@
         return () => clearTimeout(t);
       }, [toast]);
 
-      const handleCelebrate = useCallback(
-        (kind) => {
-          setCelebrationCount((prev) => {
-            if (prev[kind]) return prev;
-            return { ...prev, [kind]: true };
-          });
-          if (kind === 'wish') {
-            showToast('Your wish has been sent out into the warmth of the room.');
-          } else if (kind === 'slice') {
-            showToast('Enjoy your slice of birthday cake, Khushi Ji.');
-          } else if (kind === 'letter') {
-            showToast('A personal note kept just for you.');
-          }
-        },
-        [showToast]
-      );
+      const handleCelebrate = useCallback((kind) => {
+        setCelebrationCount((prev) => (prev[kind] ? prev : { ...prev, [kind]: true }));
+        if (kind === 'wish') showToast('Your wish has been sent out into the warmth of the room.');
+        else if (kind === 'slice') showToast('Enjoy your slice of birthday cake, Khushi Ji.');
+        else if (kind === 'letter') showToast('A personal note kept just for you.');
+      }, [showToast]);
 
       const enableSoundFromSerenade = useCallback(() => {
         soundEngine.setEnabled(true);
@@ -2181,15 +1677,13 @@
       const completedRituals = Object.values(celebrationCount).filter(Boolean).length;
 
       return (
-        <div className="min-h-screen w-full text-[#2e151c] relative overflow-x-clip pb-20 sm:pb-24">
-          <div
-            className="pointer-events-none fixed inset-0 z-0"
-            style={{
-              background:
-                'radial-gradient(circle at 18% 22%, rgba(255, 226, 224, 0.65) 0%, transparent 45%), radial-gradient(circle at 82% 18%, rgba(246, 211, 136, 0.24) 0%, transparent 42%), radial-gradient(circle at 50% 88%, rgba(158, 51, 76, 0.08) 0%, transparent 55%)',
-            }}
-          />
-
+        <div
+          className="min-h-screen w-full text-[#2e151c] relative overflow-x-clip pb-20 sm:pb-24"
+          style={{
+            fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+            background: 'radial-gradient(circle at 50% 6%, #fffcfa 0%, #fceeee 48%, #eed8d4 100%)',
+          }}
+        >
           {toast && (
             <div
               role="status"
@@ -2200,13 +1694,10 @@
             </div>
           )}
 
-          {/* Editorial Header */}
           <header className="relative z-10 max-w-4xl mx-auto pt-10 sm:pt-14 pb-6 sm:pb-10 px-5 sm:px-6 text-center">
-            <h1 className="font-display text-4xl sm:text-6xl md:text-[68px] font-normal tracking-tight text-[#2e151c] leading-[1.06]">
-              Happy Birthday,{' '}
-              <span className="italic text-[#7a2439] font-normal">Khushi Ji</span>
+            <h1 className="text-4xl sm:text-6xl md:text-[68px] font-normal tracking-tight text-[#2e151c] leading-[1.06]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+              Happy Birthday, <span className="italic text-[#7a2439] font-normal">Khushi Ji</span>
             </h1>
-
             <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3.5 max-w-xs mx-auto" aria-hidden="true">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#c99b56]/75 to-[#c99b56]" />
               <span className="w-2 h-2 rotate-45 border border-[#b8863b] bg-[#7a2439]/80" />
@@ -2214,29 +1705,25 @@
             </div>
           </header>
 
-          {/* Main Single-Column List Layout */}
           <main className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-2 sm:pt-4">
             <div className="flex flex-col gap-12 sm:gap-16 items-center">
               <div className="w-full max-w-xl mx-auto">
                 <BirthdayCake reducedMotion={reducedMotion} onCelebrate={handleCelebrate} />
               </div>
-
               <div className="w-full max-w-xl mx-auto">
                 <FlowerBouquet reducedMotion={reducedMotion} />
               </div>
-
               <div className="w-full max-w-xl mx-auto">
                 <HandwrittenLetter reducedMotion={reducedMotion} onCelebrate={handleCelebrate} />
               </div>
             </div>
 
             <WishesFor20thYear onCelebrate={handleCelebrate} />
-
             <GentleSerenade reducedMotion={reducedMotion} onSoundEnable={enableSoundFromSerenade} />
 
             {completedRituals === 3 && (
               <div className="mt-12 text-center animate-fadeIn">
-                <p className="font-display text-lg sm:text-xl italic text-[#5e192b]">
+                <p className="text-lg sm:text-xl italic text-[#5e192b]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                   “May your twentieth year unfold with gentle mornings, blooming dreams, and endless warmth.”
                 </p>
               </div>
@@ -2246,8 +1733,7 @@
       );
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
   </script>
 </body>
 </html>
